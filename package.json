@@ -1,6 +1,6 @@
 {
 	"name": "uwp-kerbit",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"private": true,
 	"description": "Build and check scripts of the theme Kerbit. The theme itself needs no npm.",
 	"license": "SEE LICENSE IN LICENSE.md",
