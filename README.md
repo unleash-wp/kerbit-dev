@@ -1,10 +1,14 @@
-# Kerbit | AI WordPress Template
+# Kerbit | AI Agent Friendly WordPress Template
 
-**Kerbit is a complete WordPress template made for building with AI.** It brings finished blocks, a full example website, an elegant dark design and a professional development setup. The built-in instructions guide your AI assistant the way a senior WordPress developer would.
+**Kerbit is a WordPress template that AI agents understand, built with [Easy Fields](https://www.unleash-wp.com/plugins/easy-fields) and [Easy SVG Pro](https://www.unleash-wp.com/en/plugins/easy-svg-pro/).** Tell your agent about your company, and it turns the template into your own website.
 
-Tell your assistant about your company, and it turns the template into your own website. Afterwards you edit every text and picture yourself in WordPress, without code.
+| Built with | Why it helps you and your agent |
+| --- | --- |
+| `AGENTS.md` | Your agent knows the rules, the folders and the next step before it writes the first line |
+| Easy Fields | Your agent builds real blocks in PHP, and you edit every text and picture yourself without code |
+| Easy SVG Pro | You choose icons in a picker, and your agent adds new ones as simple SVG files. The template also runs without it |
 
-Made by [UnleashWP](https://www.unleash-wp.com).
+You also get finished blocks, a full example website, an elegant dark design and a professional development setup. Made by [UnleashWP](https://www.unleash-wp.com).
 
 ![The start page of the example website, with a steak over an oak fire](screenshot.png)
 
