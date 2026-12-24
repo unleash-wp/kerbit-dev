@@ -1,6 +1,10 @@
-# Kerbit | WordPress Starter Theme
+# Kerbit | AI WordPress Template
 
-A dark block theme for developers and their AI assistants. Copy it once and build your own website from it. Made by [UnleashWP](https://www.unleash-wp.com).
+**Kerbit is a complete WordPress template made for building with AI.** It brings finished blocks, a full example website, an elegant dark design and a professional development setup. The built-in instructions guide your AI assistant the way a senior WordPress developer would.
+
+Tell your assistant about your company, and it turns the template into your own website. Afterwards you edit every text and picture yourself in WordPress, without code.
+
+Made by [UnleashWP](https://www.unleash-wp.com).
 
 ![The start page of the example website, with a steak over an oak fire](screenshot.png)
 
@@ -20,11 +24,11 @@ For an Enterprise License write to **business@unleash-wp.com**.
 
 | | Included |
 | --- | :---: |
+| Instructions that guide your AI assistant (`AGENTS.md`) | ✅ |
 | Block theme with templates, header and footer | ✅ |
 | Ready-made blocks and patterns, editable without code | ✅ |
 | Menu with prices, allergens and a filter | ✅ |
 | Opening hours that know whether you are open now | ✅ |
-| Instructions for AI assistants (`AGENTS.md`) | ✅ |
 | Example website to start from | ✅ |
 | Structured data for search engines | ✅ |
 | Development setup with SCSS, checks and ZIP build | ✅ |
