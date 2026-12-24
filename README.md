@@ -1,12 +1,12 @@
-# Kerbit | AI Agent Friendly WordPress Starter
+# Kerbit | AI Agent Friendly WordPress Starter Theme
 
-**Kerbit is a WordPress starter that AI agents understand, built with [Easy Fields](https://www.unleash-wp.com/plugins/easy-fields) and [Easy SVG Pro](https://www.unleash-wp.com/en/plugins/easy-svg-pro/).** Tell your agent about your company, and it turns the starter into your own website.
+**Kerbit is a WordPress starter theme that AI agents understand, built with [Easy Fields](https://www.unleash-wp.com/plugins/easy-fields) and [Easy SVG Pro](https://www.unleash-wp.com/en/plugins/easy-svg-pro/).** Tell your agent about your company, and it turns the theme into your own website.
 
 | Built with | Why it helps you and your agent |
 | --- | --- |
 | `AGENTS.md` | Your agent knows the rules, the folders and the next step before it writes the first line |
 | Easy Fields | Your agent builds real blocks in PHP, and you edit every text and picture yourself without code |
-| Easy SVG Pro | You choose icons in a picker, and your agent adds new ones as simple SVG files. The starter also runs without it |
+| Easy SVG Pro | You choose icons in a picker, and your agent adds new ones as simple SVG files. The theme also runs without it |
 
 You also get finished blocks, a full example website, an elegant dark design and a professional development setup. Made by [UnleashWP](https://www.unleash-wp.com).
 
