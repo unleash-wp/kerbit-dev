@@ -27,7 +27,7 @@ Keep UnleashWP named as the maker. The full text below decides.
 ## 2. Which license covers what
 
 1. This license covers the Kit as a whole, and every part of it made by UnleashWP that is not listed in 2 or 3. That includes the design, CSS, SCSS, JavaScript, `theme.json`, templates, patterns, texts, the Development Setup and the AI Setup.
-2. The PHP code that runs inside WordPress as part of the theme or plugin is licensed under the GNU General Public License, version 2 or later (`LICENSE-GPL.txt`). You may take this code on its own and use it under the GPL. Nothing in this license limits the rights the GPL gives you. The following stays under this license even when it is stored in a file that ends in `.php`: page layouts and block markup in the patterns, texts, demo content, and the scripts and tests of the Development Setup.
+2. The PHP code that runs inside WordPress as part of the theme or plugin is licensed under the GNU General Public License, version 2 or later (`licenses/GPL-2.0.txt`). You may take this code on its own and use it under the GPL. Nothing in this license limits the rights the GPL gives you. The following stays under this license even when it is stored in a file that ends in `.php`: page layouts and block markup in the patterns, texts, demo content, and the scripts and tests of the Development Setup.
 3. Fonts, photos and other work of third parties keep their own licenses. They are listed in `THIRD-PARTY.md`, the photos of the demo in `demo/PHOTOS.md`.
 
 ## 3. What is free

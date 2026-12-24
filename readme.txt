@@ -7,7 +7,7 @@ Stable tag: 1.0.0
 Author: UnleashWP
 Author URI: https://www.unleash-wp.com
 License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later
-License URI: https://github.com/unleash-wp/kerbit-dev/blob/main/LICENSE
+License URI: https://github.com/unleash-wp/kerbit-dev/blob/main/LICENSE.md
 
 A Developer Starter Theme for any kind of business, to copy and to build your own website from.
 
@@ -34,7 +34,7 @@ The theme needs the free plugin Easy Fields to edit dishes, venue details and bl
 == Copyright ==
 
 Kerbit, Copyright 2026 UnleashWP
-UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE and LICENSE-GPL.txt.
+UnleashWP Starter Theme License, PHP code GPL-2.0-or-later, see LICENSE.md and licenses/GPL-2.0.txt.
 Your own website, private or for your own company: free.
 Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.
 UnleashWP® is a registered trademark in Germany.

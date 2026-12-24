@@ -144,12 +144,12 @@ for name in ('style.css', 'readme.txt'):
     head = (root / name).read_text()
     if 'Author: UnleashWP\nAuthor URI: https://www.unleash-wp.com\n' not in head:
         fails.append(f'{name} does not name UnleashWP as the author')
-    if 'License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later\nLicense URI: https://github.com/unleash-wp/kerbit-dev/blob/main/LICENSE\n' not in head:
+    if 'License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later\nLicense URI: https://github.com/unleash-wp/kerbit-dev/blob/main/LICENSE.md\n' not in head:
         fails.append(f'{name} names another license')
-if not (root / 'LICENSE').read_text().startswith('# UnleashWP Starter Theme License\n\nCopyright'):
-    fails.append('LICENSE is not our license')
-if 'GNU GENERAL PUBLIC LICENSE' not in (root / 'LICENSE-GPL.txt').read_text():
-    fails.append('LICENSE-GPL.txt is not the GPL')
+if not (root / 'LICENSE.md').read_text().startswith('# UnleashWP Starter Theme License\n\nCopyright'):
+    fails.append('LICENSE.md is not our license')
+if 'GNU GENERAL PUBLIC LICENSE' not in (root / 'licenses/GPL-2.0.txt').read_text():
+    fails.append('licenses/GPL-2.0.txt is not the GPL')
 # The simple rule of the license stands wherever somebody reads about it, with the same words.
 for name in ('README.md', 'AGENTS.md', 'readme.txt'):
     for rule in ('Your own website, private or for your own company: free.', 'Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.'):

@@ -8,7 +8,7 @@ if [ -n "$(git status --porcelain)" ]; then
 	exit 1
 fi
 git archive --format=zip --prefix=kerbit-dev/ --output=../kerbit-dev.zip HEAD -- . ':!.claude'
-for file in LICENSE LICENSE-GPL.txt THIRD-PARTY.md; do
+for file in LICENSE.md licenses/GPL-2.0.txt THIRD-PARTY.md; do
 	unzip -Z1 ../kerbit-dev.zip | grep -x "kerbit-dev/$file" >/dev/null || { echo "$file is missing in the ZIP."; exit 1; }
 done
 echo "Built $(cd .. && pwd)/kerbit-dev.zip"
