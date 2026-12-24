@@ -7,7 +7,8 @@ The Kit is not open source. You may do what section 3 allows. Everything else ne
 In short:
 
 - **Your own website, private or for your own company: free.**
-- **Websites for clients, a product or SaaS: Enterprise License.** Write to business@unleash-wp.com.
+- **Free projects for the community: free.** They stay free for everybody and keep this license.
+- **Websites for clients, a paid product or SaaS: Enterprise License.** Write to business@unleash-wp.com.
 
 Keep UnleashWP named as the maker. The full text below decides.
 
@@ -20,6 +21,7 @@ Keep UnleashWP named as the maker. The full text below decides.
 - **Website:** one website, shop or intranet made for one owner, with that owner's own content.
 - **Owner:** the person or organization that runs the Website for its own purposes.
 - **Client Work:** building, changing or delivering a Website for another person or organization as a paid service, or as part of a paid offer. It makes no difference whether the Website is built individually.
+- **Community Project:** a theme, plugin, template or other project made from the Kit that everybody can get and use without paying. It is not a Community Project if it has a paid version, paid add-ons, paid access or a paid support plan, if people have to give their contact data to get it, or if it mainly serves to sell another product or service. Voluntary donations are allowed.
 - **Enterprise License:** a written license agreement with UnleashWP, see section 6.
 - **Product:** anything offered to more than one customer or to the public in the same or nearly the same form, for money or for free.
 - **Service:** anything that lets others create, copy or run websites made from the Kit, without a person building each Website individually.
@@ -37,11 +39,21 @@ You may, without asking and without paying:
 1. use and change the Kit for your own Websites, privately or for your own company, also when the Website earns money,
 2. let your employees or AI assistants do that work for you,
 3. do this for as many of your own Websites as you like,
-4. keep private copies and backups, and use the Kit to learn.
+4. keep private copies and backups, and use the Kit to learn,
+5. build a Website for somebody else, such as a friend or a club, when nobody pays you for it, directly or as part of another offer,
+6. publish a Community Project.
+
+For a Community Project these rules apply:
+
+1. It has a name of its own that cannot be confused with UnleashWP, Shaderbit or Kerbit.
+2. It names UnleashWP as the maker, as section 7 says.
+3. It is a project of its own with real changes. A plain copy of the Kit under another name is not enough.
+4. It is passed on under this license, with the file `LICENSE.md`. Whoever gets it has the same rights and the same limits, so nobody may sell it or use it for clients without an Enterprise License.
+5. If it is to cost money later, or becomes part of a paid offer, you need an Enterprise License before that.
 
 ## 4. What needs an Enterprise License
 
-Without an Enterprise License you may not:
+Without an Enterprise License you may not do the following. Numbers 2, 5, 6 and 7 do not apply to a Community Project that follows the rules in section 3.
 
 1. **build Websites for clients.** This covers all Client Work by freelancers, agencies and other service providers, for one client or for many,
 2. **sell or offer the Kit as a Product.** This covers themes, child themes, templates, starter kits, boilerplates, design kits, block or pattern libraries, code bundles, course material and memberships that contain the Kit, a Changed Version or a substantial part of either,
@@ -55,20 +67,23 @@ For numbers 2 to 7 it makes no difference whether you take money for it, whether
 
 ## 5. How to tell the difference
 
-Ask one question: **is it your own website?** Then it is free. If you build it for someone else as a paid service, or offer it to others, you need an Enterprise License.
+Ask one question: **is it your own website?** Then it is free. If you give something to the community and it stays free for everybody, it is free as well. If you build for someone else as a paid service, or earn money with an offer made from the Kit, you need an Enterprise License.
 
 | Example | License |
 |---|---|
 | You build your private website | free |
 | A restaurant builds its own website with the Kit | free |
 | A company uses it for its own website and online shop | free |
+| You build a website for a friend or a club without being paid | free |
+| You publish a free theme for the community, with your own name and changes | free |
+| A free theme that has a paid Pro version | Enterprise |
 | A freelancer builds a website for a client | Enterprise |
 | An agency builds websites for its clients | Enterprise |
 | An agency sells a "website for dentists" to many dentists | Enterprise |
 | A hosting company offers the Kit as a ready-made start website | Enterprise |
 | A SaaS creates websites from the Kit | Enterprise |
 | Someone changes colors and name and sells it as a theme | Enterprise |
-| Someone puts our AI Setup into their own starter kit | Enterprise |
+| Someone puts our AI Setup into a starter kit they sell | Enterprise |
 
 If you are not sure, ask us before you start.
 
@@ -97,7 +112,7 @@ A client who receives a Website under an Enterprise License may use and change i
 
 ## 9. Warranty and liability
 
-The Kit is free and comes as it is, without support and without a promise that it fits a purpose. Liability is limited as far as the law allows.
+For everything that is free under section 3, the Kit comes as it is, without support and without a promise that it fits a purpose. Liability is limited as far as the law allows.
 
 ## 10. Other rules
 

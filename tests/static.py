@@ -152,7 +152,7 @@ if 'GNU GENERAL PUBLIC LICENSE' not in (root / 'licenses/GPL-2.0.txt').read_text
     fails.append('licenses/GPL-2.0.txt is not the GPL')
 # The simple rule of the license stands wherever somebody reads about it, with the same words.
 for name in ('README.md', 'AGENTS.md', 'readme.txt'):
-    for rule in ('Your own website, private or for your own company: free.', 'Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.'):
+    for rule in ('Your own website, private or for your own company: free.', 'Free projects for the community: free.', 'Websites for clients, a paid product or SaaS: Enterprise License, business@unleash-wp.com.'):
         if rule not in (root / name).read_text():
             fails.append(f'{name} misses the rule: {rule}')
 # Settings of a single person must never get into the repository.

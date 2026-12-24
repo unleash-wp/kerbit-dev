@@ -1,12 +1,12 @@
-# Kerbit | AI Agent Friendly WordPress Template
+# Kerbit | AI Agent Friendly WordPress Starter
 
-**Kerbit is a WordPress template that AI agents understand, built with [Easy Fields](https://www.unleash-wp.com/plugins/easy-fields) and [Easy SVG Pro](https://www.unleash-wp.com/en/plugins/easy-svg-pro/).** Tell your agent about your company, and it turns the template into your own website.
+**Kerbit is a WordPress starter that AI agents understand, built with [Easy Fields](https://www.unleash-wp.com/plugins/easy-fields) and [Easy SVG Pro](https://www.unleash-wp.com/en/plugins/easy-svg-pro/).** Tell your agent about your company, and it turns the starter into your own website.
 
 | Built with | Why it helps you and your agent |
 | --- | --- |
 | `AGENTS.md` | Your agent knows the rules, the folders and the next step before it writes the first line |
 | Easy Fields | Your agent builds real blocks in PHP, and you edit every text and picture yourself without code |
-| Easy SVG Pro | You choose icons in a picker, and your agent adds new ones as simple SVG files. The template also runs without it |
+| Easy SVG Pro | You choose icons in a picker, and your agent adds new ones as simple SVG files. The starter also runs without it |
 
 You also get finished blocks, a full example website, an elegant dark design and a professional development setup. Made by [UnleashWP](https://www.unleash-wp.com).
 
@@ -18,8 +18,9 @@ You also get finished blocks, a full example website, an elegant dark design and
 | --- | :---: | :---: |
 | Your own private website | ✅ | ❌ |
 | The website or shop of your own company | ✅ | ❌ |
+| A free project for the community that stays free | ✅ | ❌ |
 | Websites for clients | ❌ | ✅ |
-| A theme, template or other product you offer | ❌ | ✅ |
+| A theme, template or other product you sell | ❌ | ✅ |
 | SaaS, website builder or hosting offer | ❌ | ✅ |
 
 For an Enterprise License write to **business@unleash-wp.com**.
@@ -110,7 +111,8 @@ A longer example and all steps are in [GUIDE.md](GUIDE.md#make-it-your-own-websi
 ## License
 
 - Your own website, private or for your own company: free.
-- Websites for clients, a product or SaaS: Enterprise License, business@unleash-wp.com.
+- Free projects for the community: free.
+- Websites for clients, a paid product or SaaS: Enterprise License, business@unleash-wp.com.
 
 The UnleashWP Starter Theme License in [LICENSE.md](LICENSE.md) has the full text. It also covers the development setup and the instructions for AI assistants, and it says what you may not publish.
 
