@@ -1,0 +1,72 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-cta {
+	--uwp-section-space: #{$space-50};
+
+	&__heading {
+		max-width: 16ch;
+	}
+
+	// Without a picture it is a flat band: the words on the left, the button on the right.
+	&--band &__body {
+		@include from($desktop) {
+			grid-template-columns: 1fr auto;
+			align-items: center;
+
+			> :first-child {
+				grid-template-columns: 1fr 1fr;
+				gap: $space-50;
+				align-items: center;
+				width: 100%;
+			}
+		}
+	}
+
+	// Words on a calm ground, the picture beside them. Only its edge toward the words fades.
+	&--picture {
+		--uwp-section-top: 20rem;
+		--uwp-credit-edge: #{$edge};
+		--uwp-credit-start: 17rem;
+		--uwp-credit-end: auto;
+
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+
+		@include from($desktop) {
+			--uwp-section-top: var(--uwp-section-space);
+			--uwp-credit-start: auto;
+			--uwp-credit-end: 1rem;
+
+			display: flex;
+			align-items: center;
+			min-height: 32rem;
+		}
+	}
+
+	&--picture &__heading {
+		max-width: 11ch;
+	}
+
+	&--picture &__body {
+		position: relative;
+		max-width: 30rem;
+	}
+
+	&__picture {
+		--uwp-media-inset: 0 0 auto;
+		--uwp-media-ground: transparent;
+		--uwp-media-start: -5%;
+		--uwp-media-end: 5%;
+
+		height: 24rem;
+		mask-image: linear-gradient(black 60%, transparent);
+
+		@include from($desktop) {
+			--uwp-media-inset: 0 0 0 34%;
+
+			height: auto;
+			mask-image: linear-gradient(to right, transparent, black 35%);
+		}
+	}
+}

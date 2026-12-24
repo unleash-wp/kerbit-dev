@@ -1,0 +1,28 @@
+.wp-block-uwp-kerbit-status {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  white-space: nowrap;
+}
+.wp-block-uwp-kerbit-status::before {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: var(--wp--custom--line--width, 1px) solid var(--wp--preset--color--accent, currentcolor);
+  border-radius: var(--wp--custom--radius--round, 50%);
+  content: "";
+}
+.wp-block-uwp-kerbit-status.is-open::before {
+  background-color: var(--wp--preset--color--accent, currentcolor);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-block-uwp-kerbit-status.is-open::before {
+    animation: uwp-kerbit-status-glow calc(var(--wp--custom--motion--slow, 0.8s) * 2.5) var(--wp--custom--motion--ease, ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes uwp-kerbit-status-glow {
+  to {
+    box-shadow: 0 0 0.75rem 0.25rem var(--wp--preset--color--accent, currentcolor);
+  }
+}

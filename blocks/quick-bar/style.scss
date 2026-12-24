@@ -1,0 +1,50 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-quick-bar {
+	position: fixed;
+	z-index: var(--wp--custom--layer--bar, 900);
+	inset: auto 0 0;
+	padding-block-end: env(safe-area-inset-bottom);
+
+	&__links {
+		display: grid;
+		grid-auto-columns: auto;
+		grid-auto-flow: column;
+	}
+
+	&__item:first-child {
+		--uwp-line-width: 0;
+	}
+
+	&__link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 3.5rem;
+		padding-inline: 0.5rem;
+		text-align: center;
+		text-decoration: none;
+	}
+
+	@include from($tablet) {
+		display: none;
+	}
+
+	// On a page that is enlarged four times it would take a quarter of the screen.
+	@media (height < 24rem) {
+		position: static;
+	}
+}
+
+// What the keyboard reaches stays above the bar.
+@media (width < #{$tablet}) and (height >= 24rem) {
+	:root:has(.wp-block-uwp-kerbit-quick-bar) {
+		scroll-padding-block-end: 6rem;
+	}
+
+	// The missing page is as high as the window and ends above the bar too.
+	.uwp-kerbit-missing {
+		box-sizing: border-box;
+		border-block-end: 3.5rem solid transparent;
+	}
+}

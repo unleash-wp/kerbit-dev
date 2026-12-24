@@ -1,0 +1,149 @@
+// Widths, values of theme.json by name, and mixins. This file alone prints no CSS. The second value is for a theme without ours.
+$tablet: 43.75rem;
+$desktop: 64rem;
+
+$fast: var(--wp--custom--motion--fast, 0.35s);
+$base: var(--wp--custom--motion--base, 0.5s);
+$slow: var(--wp--custom--motion--slow, 0.8s);
+$give-back: 0.4s; // WordPress shows the small picture again after exactly this time. A shorter way back would leave a gap, so it is no setting.
+$sweep: var(--wp--custom--motion--sweep, 0.5s);
+$ease: var(--wp--custom--motion--ease, ease-in-out);
+$ease-out: var(--wp--custom--motion--ease-out, ease-out);
+
+$page: var(--wp--preset--color--base, canvas);
+$text: var(--wp--preset--color--contrast, canvastext);
+$quiet: var(--wp--custom--text--quiet, currentcolor);
+$accent: var(--wp--preset--color--accent, currentcolor);
+$surface: var(--wp--preset--color--surface, transparent);
+$smoke: var(--wp--preset--color--smoke, black);
+
+$line-width: var(--wp--custom--line--width, 1px);
+$line-color: var(--wp--custom--line--color, currentcolor);
+$round: var(--wp--custom--radius--round, 50%);
+$raised: var(--wp--custom--layer--raised, 1);
+
+$small: var(--wp--preset--font-size--small, 1rem);
+$list-line: var(--wp--custom--text--list, 1.25);
+$normal: var(--wp--custom--text--normal, 400);
+$medium: var(--wp--custom--text--medium, 500);
+
+$space-30: var(--wp--preset--spacing--30, 1rem);
+$space-40: var(--wp--preset--spacing--40, 2rem);
+$space-50: var(--wp--preset--spacing--50, 4rem);
+$space-60: var(--wp--preset--spacing--60, 6rem);
+
+// The room beside the content, so it stands on the wide column of the page.
+$gutter: var(--wp--style--root--padding-left, 1.5rem);
+$edge: max($gutter, 50% + $gutter - var(--wp--style--global--wide-size, 84rem) / 2);
+
+@mixin from($width) {
+	@media (min-width: $width) {
+		@content;
+	}
+}
+
+@mixin below($width) {
+	@media (width < #{$width}) {
+		@content;
+	}
+}
+
+@mixin motion {
+	@media (prefers-reduced-motion: no-preference) {
+		@content;
+	}
+}
+
+// A very long word never pushes its column apart. It gets a hyphen where the browser can leave shorter words alone.
+@mixin long-words {
+	overflow-wrap: anywhere;
+
+	@supports (hyphenate-limit-chars: 20) {
+		hyphens: auto;
+		hyphenate-limit-chars: 20;
+	}
+}
+
+@mixin transition($property) {
+	@include motion {
+		transition: $property $fast $ease-out;
+	}
+}
+
+@mixin fill {
+	position: absolute;
+	inset: 0;
+}
+
+@mixin ring($offset: 0.25rem) {
+	outline: 0.25rem solid $accent;
+	outline-offset: $offset;
+}
+
+// One link for a whole tile. The frame of the keyboard goes around the tile.
+@mixin tile-link($offset: 0.25rem) {
+	text-decoration: none;
+
+	&::after {
+		@include fill;
+
+		z-index: $raised;
+		content: "";
+	}
+
+	&:focus-visible {
+		outline: none;
+
+		&::after {
+			@include ring($offset);
+		}
+	}
+}
+
+// The line below a link. Everything that draws itself on hover has this one speed.
+@mixin link-line($length: 100%, $ink: currentcolor) {
+	background: linear-gradient($ink 0 0) var(--uwp-link-from, 0) 100% / var(--uwp-link-line, $length) $line-width no-repeat;
+	text-decoration: none;
+
+	@include motion {
+		transition:
+			background-size $base $ease,
+			color $base $ease;
+	}
+}
+
+// For links WordPress prints: the line in the accent color grows from the start of the text, and stays on the current page.
+@mixin quiet-link {
+	@include link-line(0%, $accent);
+
+	&:hover,
+	&:focus-visible,
+	&[aria-current] {
+		--uwp-link-line: 100%;
+	}
+}
+
+@mixin on-paper {
+	--wp--preset--color--base: var(--wp--preset--color--paper, canvas);
+	--wp--preset--color--surface: var(--wp--preset--color--paper, canvas);
+	--wp--preset--color--contrast: var(--wp--preset--color--ink, canvastext);
+	--wp--preset--color--muted: var(--wp--preset--color--ink-muted, canvastext);
+	--wp--custom--text--quiet: var(--wp--preset--color--muted);
+	--wp--preset--color--accent: var(--wp--preset--color--ink-accent, canvastext);
+	--wp--preset--color--line: color-mix(in srgb, var(--wp--preset--color--ink, canvastext) 20%, transparent);
+	--wp--custom--line--color: var(--wp--preset--color--line);
+
+	background-color: var(--wp--preset--color--paper, canvas);
+	color: var(--wp--preset--color--ink, canvastext);
+}
+
+@mixin on-photo {
+	--wp--preset--color--base: var(--wp--preset--color--smoke, black);
+	--wp--preset--color--contrast: var(--wp--preset--color--glow, white);
+	--wp--preset--color--muted: var(--wp--preset--color--glow, white);
+	--wp--custom--text--quiet: var(--wp--preset--color--muted);
+	--wp--preset--color--accent: var(--wp--preset--color--ember, currentcolor);
+
+	background-color: var(--wp--preset--color--smoke, black);
+	color: var(--wp--preset--color--glow, white);
+}

@@ -1,0 +1,165 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-house-dishes {
+	--uwp-kerbit-edge: max(#{$gutter}, 50cqi - var(--wp--style--global--wide-size, 84rem) / 2);
+	--uwp-kerbit-fade: 2.5rem;
+
+	// The row runs to both edges of the window.
+	--uwp-section-edge: 0;
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: $space-50;
+	container-type: inline-size;
+
+	@include from($tablet) {
+		--uwp-kerbit-fade: 6rem;
+	}
+
+	&__head {
+		display: grid;
+		gap: $space-40;
+		padding-inline: var(--uwp-kerbit-edge);
+
+		@include from($desktop) {
+			grid-template-columns: 7fr 4fr auto;
+			align-items: end;
+		}
+	}
+
+	&__heading {
+		max-width: 14ch;
+	}
+
+	&__controls {
+		display: flex;
+		gap: 0.5rem;
+
+		// On the right edge, also when there is no text.
+		@include from($desktop) {
+			grid-column: 3;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	// Where the row goes on, the ground of the page lies over its edge. The keyboard gets nothing covered.
+	&__frame {
+		position: relative;
+
+		&::before,
+		&::after {
+			position: absolute;
+			z-index: $raised;
+			inset-block: 0;
+			width: var(--uwp-kerbit-fade);
+			background: linear-gradient(to var(--uwp-kerbit-side), $page, transparent);
+			content: "";
+			opacity: 0;
+			pointer-events: none;
+
+			@include motion {
+				transition: opacity $base $ease;
+			}
+		}
+
+		&::before {
+			--uwp-kerbit-side: right;
+
+			left: 0;
+		}
+
+		&::after {
+			--uwp-kerbit-side: left;
+
+			right: 0;
+		}
+
+		&.has-before:dir(ltr)::before,
+		&.has-after:dir(ltr)::after,
+		&.has-before:dir(rtl)::after,
+		&.has-after:dir(rtl)::before {
+			opacity: 1;
+		}
+
+		&:has(:focus-visible)::before,
+		&:has(:focus-visible)::after {
+			opacity: 0;
+		}
+	}
+
+	// The browser scrolls.
+	&__viewport {
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-padding-inline: var(--uwp-kerbit-edge);
+		scrollbar-width: none;
+
+		// A finger rests near a dish. Snapping would pull a mouse or trackpad back at every turn of the wheel.
+		@media not ((hover: hover) and (pointer: fine)) {
+			scroll-snap-type: x proximity;
+		}
+
+		:is(.has-before, .has-after) > & {
+			cursor: grab;
+		}
+
+		&:focus-visible {
+			outline-offset: -0.25rem;
+		}
+
+		&[data-motion] {
+			scroll-snap-type: none;
+		}
+
+		&[data-motion="dragged"] {
+			cursor: grabbing;
+			user-select: none;
+
+			a {
+				cursor: grabbing;
+			}
+		}
+	}
+
+	&__track {
+		display: grid;
+		grid-auto-columns: 76cqi;
+		grid-auto-flow: column;
+		gap: $space-40;
+		width: max-content;
+		padding-inline: var(--uwp-kerbit-edge);
+
+		@include from($tablet) {
+			grid-auto-columns: 42cqi;
+		}
+
+		@include from($desktop) {
+			grid-auto-columns: min(28cqi, 26rem);
+		}
+	}
+
+	&__slide {
+		--uwp-dish-row: 2;
+		--uwp-dish-space: #{$space-30};
+		// The frame of the keyboard stays inside, because the row cuts off everything beyond it.
+		--uwp-tile-ring: -0.25rem;
+		--uwp-reveal-way: none; // A moving name would become the frame of the link.
+
+		align-content: start;
+		scroll-snap-align: start;
+
+		// The words below fade in after the name and would lie over its link.
+		.uwp-dish__name {
+			z-index: $raised;
+		}
+
+		@include from($desktop) {
+			&:nth-child(even) {
+				margin-block-start: 4rem;
+			}
+		}
+	}
+}

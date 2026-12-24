@@ -1,0 +1,98 @@
+@use "../tools" as *;
+
+$grow: calc(#{$base} * 0.6) $ease;
+$shrink: $give-back $ease-out;
+
+@mixin round-button {
+	width: 2.75rem;
+	min-width: 2.75rem;
+	height: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0;
+	border: $line-width solid $text;
+	border-radius: $round;
+	background-color: var(--wp--preset--color--base);
+	backdrop-filter: none;
+
+	@include transition(background-color);
+}
+
+.wp-block-image.wp-lightbox-container {
+	overflow: clip;
+
+	img {
+		@include motion {
+			transition: scale $slow $ease-out;
+		}
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		&:hover img {
+			scale: 1.06;
+		}
+	}
+
+	// Under the large view and right after it the picture rests, see lightbox.js.
+	:root.is-viewing & img {
+		scale: none;
+		transition: none;
+	}
+
+	.lightbox-trigger.lightbox-trigger {
+		@include round-button;
+
+		&:focus-visible {
+			@include ring;
+		}
+	}
+}
+
+.wp-lightbox-overlay {
+	.scrim {
+		opacity: 1;
+	}
+
+	.wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button,
+	.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button {
+		@include round-button;
+
+		&:hover {
+			background-color: var(--wp--preset--color--surface);
+		}
+
+		&:focus-visible {
+			@include ring;
+		}
+	}
+
+	// WordPress puts them half a picture higher than the middle.
+	.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button {
+		@include from($tablet) {
+			inset-block: 50% auto;
+		}
+	}
+
+	@include motion {
+		&.zoom.active {
+			.lightbox-image-container {
+				animation: lightbox-zoom-in $grow;
+			}
+
+			.scrim,
+			> button {
+				animation: turn-on-visibility $grow forwards;
+			}
+		}
+
+		&.zoom.show-closing-animation:not(.active) {
+			.lightbox-image-container {
+				animation: lightbox-zoom-out $shrink forwards;
+			}
+
+			.scrim,
+			> button {
+				animation: turn-off-visibility $shrink forwards;
+			}
+		}
+	}
+}

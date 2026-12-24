@@ -1,0 +1,25 @@
+@use "../tools" as *;
+
+// Heading and text, then what to do next. Only the gap makes room, so an empty field leaves none.
+.uwp-words {
+	display: grid;
+	gap: 2.5rem;
+	justify-items: start;
+
+	&__copy {
+		display: grid;
+		gap: $space-40;
+		justify-items: start;
+
+		// Lines of equal length read calmly and leave no word alone at the end.
+		> :not(h1, h2) {
+			max-width: 30rem;
+			text-wrap: balance;
+		}
+	}
+
+	// The last two words of a heading stay on one line as long as they fit.
+	&__together {
+		display: inline-block;
+	}
+}

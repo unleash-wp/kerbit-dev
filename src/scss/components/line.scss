@@ -1,0 +1,30 @@
+@use "../tools" as *;
+
+// The fine line above an entry. A block that needs none somewhere sets --uwp-line-width to 0 there.
+.uwp-line {
+	border-block-start: var(--uwp-line-width, $line-width) solid var(--uwp-line-color, $line-color);
+
+	// Between two columns.
+	&--column {
+		border-block-start: 0;
+		border-inline-start: var(--uwp-line-width, $line-width) solid $line-color;
+	}
+
+	// Below a row that leads somewhere. The accent color runs over it from the left and leaves to the right.
+	&--sweep {
+		border: 0;
+		background:
+			linear-gradient($accent 0 0) 100% 100% / 0 $line-width no-repeat,
+			linear-gradient($line-color 0 0) 0 100% / 100% $line-width no-repeat;
+
+		@include motion {
+			transition: background-size $sweep $ease;
+		}
+
+		&:hover,
+		&:focus-within {
+			background-position: 0 100%;
+			background-size: 100% $line-width;
+		}
+	}
+}

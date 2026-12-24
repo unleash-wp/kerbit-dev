@@ -1,0 +1,439 @@
+@use "../tools" as *;
+
+// A menu waits a moment before it closes, so a mouse that slips off for an instant keeps it.
+$rest: calc(#{$fast} * 0.3);
+
+.wp-block-navigation-item__content {
+	padding-block: 0.25rem;
+	text-decoration: none;
+
+	&:hover > *,
+	&:focus-visible > * {
+		--uwp-link-line: 100%;
+	}
+
+	// Where the visitor is: the page, the place on it, or the entry above them.
+	&[aria-current],
+	.current-menu-ancestor > & {
+		.wp-block-navigation-item__label {
+			--uwp-link-line: 100%;
+
+			font-weight: $medium;
+
+			.wp-block-navigation__submenu-container & {
+				color: var(--wp--preset--color--accent);
+			}
+		}
+	}
+}
+
+// The link fills its row, the line is only as wide as the word.
+.wp-block-navigation-item__label {
+	display: inline-block;
+	vertical-align: top; // On the line of the text it would make the row higher than the words beside it.
+	padding-block: 0.25rem;
+
+	@include link-line(0%, $accent);
+
+	// Room for the stronger word, so the entries beside it keep their place.
+	&::after {
+		display: block;
+		height: 0;
+		overflow: hidden;
+		content: attr(data-label) / "";
+		font-weight: $medium;
+		visibility: hidden;
+	}
+}
+
+// The arrow is a button of its own, so the word beside it stays a link.
+.wp-block-navigation .wp-block-navigation-submenu__toggle.wp-block-navigation__submenu-icon {
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin-inline-start: 0;
+
+	svg {
+		width: 0.75rem;
+		height: 0.75rem;
+
+		@include transition(transform);
+	}
+}
+
+// The menu below an item of the header fades in and out as a whole. While it is open, WordPress sets the size of the box, so the content makes the size and it stays the same while it closes.
+.uwp-kerbit-header__row .has-child.wp-block-navigation-item {
+	> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		z-index: 0;
+		inset-block-start: calc(100% + 0.5rem);
+		inset-inline-start: 0;
+		width: auto;
+		height: auto;
+		gap: 0;
+		padding: 1.25rem 0;
+		overflow: visible;
+		border: 0;
+		background-color: color-mix(in srgb, var(--wp--preset--color--surface) 50%, var(--wp--preset--color--base));
+		box-shadow: 0 1.5rem 4rem color-mix(in srgb, black 45%, transparent);
+		color: var(--wp--preset--color--contrast);
+		font: inherit;
+		letter-spacing: inherit;
+
+		@include motion {
+			translate: 0 -0.5rem;
+			transition:
+				opacity $fast $ease $rest,
+				translate $fast $ease $rest,
+				visibility $fast $ease $rest;
+		}
+
+		// WordPress changes the least width of the box while it is open, so the entries carry it.
+		> li {
+			min-width: 13rem;
+		}
+
+		a {
+			padding: 0.25rem 1.5rem;
+			white-space: nowrap;
+
+			&:hover,
+			&:focus-visible {
+				color: var(--wp--preset--color--accent);
+			}
+		}
+	}
+
+	&:is(:hover, :has(> [aria-expanded="true"])) {
+		> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			z-index: var(--wp--custom--layer--raised);
+
+			@include motion {
+				translate: none;
+				transition:
+					opacity calc(#{$base} * 0.9) $ease,
+					translate calc(#{$base} * 1.2) $ease-out;
+			}
+		}
+	}
+
+	// The way of the mouse from the word to the menu.
+	&:hover::after {
+		position: absolute;
+		inset: 100% 0 auto;
+		height: 0.75rem;
+		content: "";
+	}
+}
+
+// From one word to the next the first menu makes room at once, so two never lie on each other. The keyboard keeps its menu.
+.uwp-kerbit-header__row .wp-block-navigation__container:has(> .has-child:hover) > .has-child.wp-block-navigation-item:not(:hover, :has(:focus-visible)) {
+	> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		visibility: hidden;
+		opacity: 0;
+		transition: none;
+	}
+}
+
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation-overlay-close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 3rem;
+	height: 3rem;
+
+	&.wp-block-navigation__responsive-container-open,
+	&.wp-block-navigation-overlay-close {
+		--uwp-kerbit-icon: 2rem;
+
+		// The lines end at the edge of the page, not the box around them.
+		margin-inline-end: calc(var(--uwp-kerbit-icon) / 3 - 1.5rem);
+
+		svg {
+			width: var(--uwp-kerbit-icon);
+			height: var(--uwp-kerbit-icon);
+		}
+	}
+}
+
+// The menu for small screens: a sheet from the side, the page behind it stays and gets darker.
+// WordPress hides the whole box at once when it closes, so everything here is set for both states.
+// The sheet uncovers itself instead of moving, so the cross can turn on the spot of the menu button below it.
+$open: $base $ease-out;
+$close: $fast $ease;
+$turn: calc(var(--uwp-kerbit-turn, 1) * #{$slow} / 16);
+
+.wp-block-navigation__responsive-container.hidden-by-default {
+	--uwp-kerbit-shut: inset(0 0 0 100%);
+
+	z-index: var(--wp--custom--layer--raised);
+	flex-direction: column;
+	overflow: clip;
+	background: none;
+	pointer-events: none;
+
+	&:dir(rtl) {
+		--uwp-kerbit-shut: inset(0 100% 0 0);
+	}
+
+	@include motion {
+		transition: display $close allow-discrete;
+	}
+
+	.uwp-kerbit-dim {
+		@include fill;
+
+		background-color: color-mix(in srgb, black 65%, transparent);
+		opacity: 0;
+
+		@include motion {
+			transition: opacity $close;
+		}
+	}
+
+	.wp-block-navigation__responsive-close {
+		width: min(26rem, 88vw);
+		max-width: none;
+		margin-inline: auto 0;
+		background-color: var(--wp--preset--color--base);
+		clip-path: var(--uwp-kerbit-shut);
+
+		@include motion {
+			transition: clip-path $close;
+		}
+	}
+
+	&.is-menu-open {
+		animation: none;
+		pointer-events: auto;
+
+		.uwp-kerbit-dim {
+			opacity: 1;
+
+			@include motion {
+				transition: opacity $open;
+			}
+
+			@starting-style {
+				opacity: 0;
+			}
+		}
+
+		.wp-block-navigation__responsive-close {
+			clip-path: inset(0);
+
+			@include motion {
+				transition: clip-path $open;
+			}
+
+			@starting-style {
+				clip-path: var(--uwp-kerbit-shut);
+			}
+		}
+	}
+
+	&.disable-default-overlay .wp-block-navigation__responsive-container-content > * {
+		display: none;
+
+		&.wp-block-navigation__overlay-container {
+			display: block;
+		}
+	}
+}
+
+// One after the other, all within 0.7 s. On the way out they go together. The rows of a submenu move with the same rule, a second one would switch this one off.
+.uwp-kerbit-overlay :is(.uwp-kerbit-brand, .uwp-kerbit-overlay__menu > ul > li, .uwp-kerbit-overlay__end) {
+	opacity: 0;
+
+	@include motion {
+		translate: 1.5rem 0;
+		transition:
+			opacity $close,
+			translate $close,
+			grid-template-rows $close;
+	}
+
+	.is-menu-open & {
+		opacity: 1;
+		translate: none;
+
+		@include motion {
+			transition:
+				opacity $fast $ease $turn,
+				translate $fast $ease-out $turn,
+				grid-template-rows $close;
+
+			@starting-style {
+				opacity: 0;
+				translate: 1.5rem 0;
+			}
+		}
+	}
+
+	@for $number from 1 through 4 {
+		&:is(li):nth-child(#{$number}) {
+			--uwp-kerbit-turn: #{$number};
+		}
+	}
+
+	&:is(li:nth-child(n + 5), .uwp-kerbit-overlay__end) {
+		--uwp-kerbit-turn: 5;
+	}
+}
+
+.wp-block-navigation-overlay-close path {
+	--uwp-kerbit-middle: calc(100% * 3.75 / 24); // From a line to the middle of the icon.
+
+	transform-origin: 50% 50%;
+
+	@include motion {
+		transition: transform $close;
+	}
+
+	.is-menu-open & {
+		transform: rotate(45deg) translateY(var(--uwp-kerbit-middle)) scaleX(1.4);
+
+		@include motion {
+			transition: transform $open;
+
+			@starting-style {
+				transform: none;
+			}
+		}
+	}
+
+	.is-menu-open &:last-child {
+		transform: rotate(-45deg) translateY(calc(-1 * var(--uwp-kerbit-middle))) scaleX(1.4);
+	}
+}
+
+.uwp-kerbit-overlay {
+	-webkit-tap-highlight-color: transparent;
+	position: relative;
+	height: 100dvh;
+	padding: var(--wp--preset--spacing--30) var(--wp--style--root--padding-left) var(--wp--preset--spacing--40);
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none; // A bar would push the cross off the place of the menu button.
+	color: var(--wp--preset--color--contrast);
+
+	.wp-block-navigation__container {
+		gap: 0;
+		align-items: stretch;
+		width: 100%;
+	}
+
+	.wp-block-site-title {
+		font-size: var(--wp--preset--font-size--medium);
+	}
+
+	.wp-block-navigation-overlay-close {
+		flex: none;
+	}
+
+	// Hours and contact stay at the lower end, however much is open above.
+	> :last-child {
+		margin-block-start: auto;
+	}
+
+	// The menu around it stands on the right, and WordPress hands that down.
+	.wp-block-navigation .wp-block-navigation__container .wp-block-navigation-item {
+		width: 100%;
+		text-align: start;
+	}
+
+	.wp-block-navigation-item__content {
+		flex-grow: 1;
+		font-family: var(--wp--preset--font-family--display);
+		font-size: var(--wp--preset--font-size--xx-large);
+		font-weight: var(--wp--custom--title--weight);
+		line-height: $list-line;
+
+		@include below(16rem) {
+			font-size: var(--wp--preset--font-size--x-large);
+		}
+	}
+
+	// A fine line between the rows. The line of a word lies on it, so there is never a second one.
+	.wp-block-navigation__container > .wp-block-navigation-item {
+		> .wp-block-navigation-item__content {
+			padding-block: 0;
+
+			.wp-block-navigation-item__label {
+				padding-block: calc((5rem - 1lh) / 2);
+			}
+		}
+
+		&:not(:last-child) {
+			box-shadow: inset 0 -1px color-mix(in srgb, currentcolor 18%, transparent);
+		}
+	}
+
+	// On a phone the same items open below their word. The row grows, so what follows moves along.
+	.has-child.wp-block-navigation-item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto 0fr;
+		// While the lower row grows, the row of the word would take the room that is left.
+		align-content: start;
+		align-items: center;
+
+		&:has(> [aria-expanded="true"]) {
+			grid-template-rows: auto 1fr;
+
+			> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+				overflow: clip; // WordPress shows everything beyond the box as soon as it is open.
+				opacity: 1;
+			}
+		}
+
+		> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			// As high as the row, never in its middle: the entries keep their place and the row uncovers them.
+			position: static;
+			grid-column: 1 / -1;
+			align-self: stretch;
+			justify-content: flex-start;
+			width: auto;
+			min-width: 0;
+			height: auto;
+			min-height: 0;
+			border: 0;
+			background: none;
+			color: inherit;
+			overflow: clip;
+
+			@include motion {
+				transition:
+					opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease),
+					visibility var(--wp--custom--motion--fast);
+			}
+
+			> :last-child {
+				padding-block-end: 0.75rem;
+			}
+
+			a {
+				padding-inline: 0;
+				font-family: inherit;
+				font-size: var(--wp--preset--font-size--medium);
+				font-weight: $normal;
+			}
+		}
+	}
+
+	.has-child .wp-block-navigation-submenu__toggle.wp-block-navigation__submenu-icon {
+		justify-items: end;
+		padding: 0;
+		width: 3rem;
+		height: 3rem;
+
+		svg {
+			--uwp-kerbit-icon: 1.25rem;
+
+			width: var(--uwp-kerbit-icon);
+			height: var(--uwp-kerbit-icon);
+			margin-inline-end: calc(var(--uwp-kerbit-icon) / -12);
+		}
+	}
+}

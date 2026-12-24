@@ -1,0 +1,21 @@
+@use "../tools" as *;
+
+// A color and the words that can be read on it. Everything inside takes its colors from here.
+.uwp-ground {
+	background-color: var(--uwp-ground, transparent);
+	color: var(--uwp-ground-text, inherit);
+
+	&--soft {
+		@include on-paper;
+	}
+
+	// For words on a photo.
+	&--dark {
+		@include on-photo;
+	}
+
+	&--accent {
+		--uwp-ground: #{$accent};
+		--uwp-ground-text: #{$page};
+	}
+}

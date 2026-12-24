@@ -1,0 +1,42 @@
+:root .uwp-text {
+  color: var(--uwp-text-color, inherit);
+  font-family: var(--uwp-text-font, inherit);
+  font-size: var(--uwp-text-size, inherit);
+  font-weight: var(--uwp-text-weight, inherit);
+  line-height: var(--uwp-text-line, inherit);
+  letter-spacing: var(--uwp-text-tracking, inherit);
+  text-wrap: var(--uwp-text-wrap, pretty);
+}
+
+.uwp-text--lead, .uwp-text--large {
+  --uwp-text-size: var(--wp--preset--font-size--name, 1.5rem);
+  --uwp-text-line: var(--wp--custom--text--lead, 1.4);
+}
+.uwp-text--medium {
+  --uwp-text-size: var(--wp--preset--font-size--medium, 1.25rem);
+}
+.uwp-text--small {
+  --uwp-text-size: var(--wp--preset--font-size--small, 1rem);
+}
+.uwp-text--tiny {
+  --uwp-text-size: var(--wp--custom--text--tiny, 0.75rem);
+}
+.uwp-text--strong {
+  --uwp-text-weight: var(--wp--custom--text--strong, 500);
+}
+.uwp-text--quiet {
+  --uwp-text-color: var(--wp--custom--text--quiet, currentcolor);
+}
+.uwp-text--accent {
+  --uwp-text-color: var(--wp--preset--color--accent, currentcolor);
+}
+.uwp-text :where(p) {
+  text-wrap: inherit;
+}
+.uwp-text--lead, .uwp-text--balance {
+  --uwp-text-wrap: balance;
+}
+.uwp-text--body {
+  --uwp-text-font: var(--wp--preset--font-family--body, inherit);
+  --uwp-text-tracking: normal;
+}

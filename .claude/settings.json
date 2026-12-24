@@ -1,0 +1,14 @@
+{
+	"extraKnownMarketplaces": {
+		"unleashwp": {
+			"source": {
+				"source": "github",
+				"repo": "unleash-wp/easy-fields-skills"
+			},
+			"autoUpdate": true
+		}
+	},
+	"enabledPlugins": {
+		"easy-fields@unleashwp": true
+	}
+}

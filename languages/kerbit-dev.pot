@@ -1,0 +1,1883 @@
+# Copyright (C) 2026 UnleashWP
+# This file is distributed under the UnleashWP Starter Theme License, PHP code GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Kerbit 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/unleash-wp/kerbit-dev/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-24T01:08:03+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: kerbit-dev\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Kerbit"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://unleash-wp.com"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A Developer Starter Theme for any kind of business. It is only a starting point and gets no automatic updates: a developer or an AI assistant copies it and builds your own website from it. The restaurant is example content. All blocks are written only in PHP and edited in fields with Easy Fields."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "UnleashWP"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://www.unleash-wp.com"
+msgstr ""
+
+#: blocks/accordion/block.php:12
+#: blocks/accordion/block.php:16
+#: blocks/questions/block.php:14
+msgid "Questions and answers"
+msgstr ""
+
+#: blocks/accordion/block.php:17
+msgid "These are questions with their answers. Search engines and AI then read them as such."
+msgstr ""
+
+#: blocks/contact/block.php:14
+msgid "Contact details"
+msgstr ""
+
+#: blocks/contact/block.php:15
+msgid "Address, phone, email and map from Venue details."
+msgstr ""
+
+#: blocks/contact/block.php:22
+#: blocks/hours/block.php:23
+msgid "Show"
+msgstr ""
+
+#: blocks/contact/block.php:24
+msgid "Everything"
+msgstr ""
+
+#: blocks/contact/block.php:25
+msgid "Address and map"
+msgstr ""
+
+#: blocks/contact/block.php:26
+msgid "Phone and email"
+msgstr ""
+
+#: blocks/courses/block.php:14
+#: inc/content.php:35
+#: inc/fields.php:194
+msgid "Courses"
+msgstr ""
+
+#: blocks/courses/block.php:15
+msgid "A large index of your courses. The picture is the photo of a dish."
+msgstr ""
+
+#: blocks/courses/block.php:21
+#: blocks/hours/block.php:30
+#: inc/fields.php:35
+msgid "Heading"
+msgstr ""
+
+#: blocks/courses/block.php:26
+#: patterns/section-courses.php:15
+msgid "What we serve"
+msgstr ""
+
+#: blocks/credit/block.php:14
+#: blocks/credit/block.php:22
+msgid "Credit"
+msgstr ""
+
+#: blocks/credit/block.php:15
+msgid "Says at the end of the page what the website is built with."
+msgstr ""
+
+#: blocks/credit/block.php:23
+msgid "Show this line."
+msgstr ""
+
+#: blocks/credit/block.php:28
+#: blocks/hours/block.php:31
+#: inc/fields.php:36
+#: inc/venue-fields.php:115
+msgid "Text"
+msgstr ""
+
+#: blocks/credit/block.php:29
+msgid "The words Easy Fields become a link."
+msgstr ""
+
+#: blocks/credit/block.php:30
+msgid "Built with Easy Fields and Claude"
+msgstr ""
+
+#: blocks/credit/block.php:35
+msgid "Agency"
+msgstr ""
+
+#: blocks/credit/block.php:36
+msgid "Name Kreo Pulse, the agency behind this website."
+msgstr ""
+
+#: blocks/credit/render.php:12
+msgid "The credit is off. Visitors do not see it."
+msgstr ""
+
+#. translators: %s: Kreo Pulse, the name of the agency.
+#: blocks/credit/render.php:22
+#, php-format
+msgid "Website by %s."
+msgstr ""
+
+#: blocks/cta/block.php:14
+msgid "Call to action"
+msgstr ""
+
+#: blocks/cta/block.php:15
+msgid "Closes a page with one clear next step."
+msgstr ""
+
+#: blocks/cta/block.php:25
+#: patterns/section-cta.php:15
+msgid "Reserve your table"
+msgstr ""
+
+#: blocks/dish/block.php:14
+msgid "Dish details"
+msgstr ""
+
+#: blocks/dish/block.php:15
+msgid "Price, description and allergens of the dish that is shown. For the template of a dish."
+msgstr ""
+
+#: blocks/dish/render.php:13
+msgid "The price and the description of the dish stand here."
+msgstr ""
+
+#: blocks/features/block.php:14
+msgid "Features with icons"
+msgstr ""
+
+#: blocks/features/block.php:15
+msgid "A photo beside a heading and up to six entries, each with an icon that draws itself."
+msgstr ""
+
+#: blocks/features/block.php:25
+msgid "The picture reaches the edge of the screen"
+msgstr ""
+
+#: blocks/features/block.php:31
+msgid "What we take our time for"
+msgstr ""
+
+#: blocks/features/block.php:33
+msgid "Oak fire"
+msgstr ""
+
+#: blocks/features/block.php:34
+msgid "We light it hours before the first guest, so the embers are ready when you sit down."
+msgstr ""
+
+#: blocks/hero/block.php:14
+msgid "Hero"
+msgstr ""
+
+#: blocks/hero/block.php:15
+msgid "Opens a page with its main heading, a large picture and a button."
+msgstr ""
+
+#: blocks/hero/block.php:26
+msgid "Second link"
+msgstr ""
+
+#: blocks/hero/block.php:30
+#: blocks/media-text/block.php:33
+#: blocks/menu/block.php:39
+msgid "Display"
+msgstr ""
+
+#: blocks/hero/block.php:33
+msgid "Height"
+msgstr ""
+
+#: blocks/hero/block.php:35
+msgid "Tall"
+msgstr ""
+
+#: blocks/hero/block.php:36
+msgid "Shorter"
+msgstr ""
+
+#: blocks/hero/block.php:42
+#: blocks/status/block.php:14
+msgid "Opening status"
+msgstr ""
+
+#: blocks/hero/block.php:43
+msgid "Say whether you are open now."
+msgstr ""
+
+#: blocks/hero/block.php:48
+#: patterns/section-hero.php:15
+msgid "A table is waiting for you"
+msgstr ""
+
+#: blocks/hours/block.php:14
+#: blocks/hours/block.php:35
+#: inc/venue-fields.php:56
+msgid "Opening hours"
+msgstr ""
+
+#: blocks/hours/block.php:15
+msgid "The week with today marked, day by day or with equal days together. You change the times under Venue details."
+msgstr ""
+
+#: blocks/hours/block.php:25
+msgid "Each day"
+msgstr ""
+
+#: blocks/hours/block.php:26
+msgid "Equal days together"
+msgstr ""
+
+#: blocks/house-dishes/block.php:14
+#: blocks/house-dishes/render.php:16
+msgid "House dishes"
+msgstr ""
+
+#: blocks/house-dishes/block.php:15
+msgid "Large photos of dishes to slide through."
+msgstr ""
+
+#: blocks/house-dishes/block.php:22
+#: inc/content.php:15
+msgid "Dishes"
+msgstr ""
+
+#: blocks/house-dishes/block.php:25
+msgid "Which dishes"
+msgstr ""
+
+#: blocks/house-dishes/block.php:26
+msgid "A dish without a photo stays out."
+msgstr ""
+
+#: blocks/house-dishes/block.php:28
+msgid "Marked as house dish"
+msgstr ""
+
+#: blocks/house-dishes/block.php:29
+#: inc/content.php:19
+#: inc/menu.php:274
+msgid "All dishes"
+msgstr ""
+
+#: blocks/house-dishes/block.php:30
+msgid "Chosen by hand"
+msgstr ""
+
+#: blocks/house-dishes/block.php:36
+msgid "Dishes to show"
+msgstr ""
+
+#: blocks/house-dishes/block.php:43
+msgid "Sort by"
+msgstr ""
+
+#: blocks/house-dishes/block.php:45
+#: inc/dish-fields.php:96
+msgid "Place among the house dishes"
+msgstr ""
+
+#: blocks/house-dishes/block.php:46
+msgid "Order of the menu"
+msgstr ""
+
+#: blocks/house-dishes/block.php:47
+#: inc/fields.php:153
+#: inc/site-plan.php:121
+msgid "Name"
+msgstr ""
+
+#: blocks/house-dishes/block.php:48
+msgid "Date"
+msgstr ""
+
+#: blocks/house-dishes/block.php:54
+msgid "Direction"
+msgstr ""
+
+#: blocks/house-dishes/block.php:56
+msgid "Ascending"
+msgstr ""
+
+#: blocks/house-dishes/block.php:57
+msgid "Descending"
+msgstr ""
+
+#: blocks/house-dishes/block.php:64
+msgid "Number of dishes"
+msgstr ""
+
+#: blocks/house-dishes/block.php:73
+#: patterns/section-house-dishes.php:15
+msgid "Dishes of the house"
+msgstr ""
+
+#: blocks/house-dishes/render.php:31
+msgid "Previous dish"
+msgstr ""
+
+#: blocks/house-dishes/render.php:32
+msgid "Next dish"
+msgstr ""
+
+#: blocks/media-text/block.php:14
+msgid "Picture and text"
+msgstr ""
+
+#: blocks/media-text/block.php:15
+msgid "Tells one part of your story beside a large picture."
+msgstr ""
+
+#: blocks/media-text/block.php:25
+msgid "Second, smaller picture"
+msgstr ""
+
+#: blocks/media-text/block.php:26
+msgid "Stands in front of the first one."
+msgstr ""
+
+#: blocks/media-text/block.php:36
+#: inc/fields.php:43
+#: inc/fields.php:46
+msgid "Picture"
+msgstr ""
+
+#: blocks/media-text/block.php:38
+msgid "With space around"
+msgstr ""
+
+#: blocks/media-text/block.php:39
+msgid "To the edge"
+msgstr ""
+
+#: blocks/media-text/block.php:45
+msgid "Picture side"
+msgstr ""
+
+#: blocks/media-text/block.php:47
+#: inc/fields.php:55
+msgid "Left"
+msgstr ""
+
+#: blocks/media-text/block.php:48
+#: inc/fields.php:57
+msgid "Right"
+msgstr ""
+
+#: blocks/media-text/block.php:55
+#: patterns/section-story.php:15
+msgid "Where we cook"
+msgstr ""
+
+#: blocks/media-text/block.php:56
+msgid "The kitchen is open to the room, so you see who prepares your dinner."
+msgstr ""
+
+#: blocks/menu/block.php:14
+#: inc/schema.php:323
+#: patterns/hidden-menu-title.php:11
+#: patterns/page-menu.php:17
+msgid "Menu"
+msgstr ""
+
+#: blocks/menu/block.php:15
+msgid "Your dishes with prices and allergens, grouped by course."
+msgstr ""
+
+#: blocks/menu/block.php:25
+msgid "Dishes per course"
+msgstr ""
+
+#: blocks/menu/block.php:26
+msgid "0 shows all of them."
+msgstr ""
+
+#: blocks/menu/block.php:33
+msgid "Note below the menu"
+msgstr ""
+
+#: blocks/menu/block.php:42
+msgid "Background"
+msgstr ""
+
+#: blocks/menu/block.php:43
+msgid "Without a color the menu stands on the page. The text follows the color."
+msgstr ""
+
+#: blocks/menu/block.php:47
+msgid "Photos"
+msgstr ""
+
+#: blocks/menu/block.php:48
+msgid "Show one photo beside each course."
+msgstr ""
+
+#: blocks/menu/block.php:53
+msgid "Filter"
+msgstr ""
+
+#: blocks/menu/block.php:54
+msgid "Guests can show only vegetarian or vegan dishes."
+msgstr ""
+
+#: blocks/menu/block.php:59
+#: patterns/section-menu.php:16
+msgid "Our menu"
+msgstr ""
+
+#: blocks/menu/render.php:72
+msgid "No dish fits this choice today. Ask us, we often find a way."
+msgstr ""
+
+#: blocks/notice/block.php:14
+#: inc/venue-fields.php:109
+msgid "Notice"
+msgstr ""
+
+#: blocks/notice/block.php:15
+msgid "A line for holidays or a private party. You switch it on under Venue details."
+msgstr ""
+
+#: blocks/notice/render.php:12
+msgid "The notice is off. You switch it on under Venue details."
+msgstr ""
+
+#: blocks/questions/block.php:15
+msgid "A heading beside up to eight questions. Each opens to show its answer, and search engines read them as questions and answers."
+msgstr ""
+
+#: blocks/questions/block.php:24
+#: patterns/section-questions.php:15
+msgid "Good to know"
+msgstr ""
+
+#: blocks/questions/block.php:25
+msgid "Are children welcome?"
+msgstr ""
+
+#: blocks/questions/block.php:26
+msgid "Yes, at every table. We have high chairs and smaller plates."
+msgstr ""
+
+#: blocks/questions/block.php:27
+msgid "Do you cook for allergies?"
+msgstr ""
+
+#: blocks/questions/block.php:28
+msgid "Call us the day before, so the kitchen has time to prepare."
+msgstr ""
+
+#: blocks/quick-bar/block.php:14
+msgid "Quick bar"
+msgstr ""
+
+#: blocks/quick-bar/block.php:15
+msgid "Phone, map and reservation at the lower edge of a phone. Larger screens do not show it."
+msgstr ""
+
+#: blocks/quick-bar/block.php:22
+msgid "Text for the phone"
+msgstr ""
+
+#: blocks/quick-bar/block.php:23
+msgid "The number, the map and the reservation come from Venue details."
+msgstr ""
+
+#: blocks/quick-bar/block.php:24
+msgid "Call"
+msgstr ""
+
+#: blocks/quick-bar/block.php:28
+msgid "Text for the map"
+msgstr ""
+
+#: blocks/quick-bar/block.php:29
+#: blocks/visit/block.php:25
+#: patterns/footer.php:43
+#: patterns/section-visit.php:15
+msgid "Find us"
+msgstr ""
+
+#: blocks/quick-bar/render.php:22
+msgid "Quick contact"
+msgstr ""
+
+#: blocks/quote/block.php:14
+#: blocks/quote/block.php:21
+msgid "Quote"
+msgstr ""
+
+#: blocks/quote/block.php:15
+msgid "One sentence from a guest or from you."
+msgstr ""
+
+#: blocks/quote/block.php:22
+msgid "Who said it"
+msgstr ""
+
+#: blocks/quote/block.php:27
+msgid "We came for one glass and stayed for dinner."
+msgstr ""
+
+#: blocks/reserve/block.php:14
+msgid "Reservation button"
+msgstr ""
+
+#: blocks/reserve/block.php:15
+msgid "Calls, writes or opens your booking page, as you chose under Venue details."
+msgstr ""
+
+#: blocks/reserve/block.php:22
+msgid "Look"
+msgstr ""
+
+#: blocks/reserve/block.php:24
+msgid "Filled"
+msgstr ""
+
+#: blocks/reserve/block.php:25
+msgid "Outline"
+msgstr ""
+
+#: blocks/reserve/block.php:31
+msgid "Size"
+msgstr ""
+
+#: blocks/reserve/block.php:33
+msgid "Normal"
+msgstr ""
+
+#: blocks/reserve/block.php:34
+msgid "Small"
+msgstr ""
+
+#: blocks/social/block.php:14
+#: inc/venue-fields.php:153
+msgid "Social links"
+msgstr ""
+
+#: blocks/social/block.php:15
+msgid "The profiles you filled in under Venue details."
+msgstr ""
+
+#: blocks/social/render.php:12
+msgid "There are no social links yet. Enter them under Venue details."
+msgstr ""
+
+#: blocks/status/block.php:15
+msgid "Says whether you are open now and until when. The times come from Venue details."
+msgstr ""
+
+#: blocks/status/render.php:12
+msgid "There are no opening hours yet. Enter them under Venue details."
+msgstr ""
+
+#: blocks/team/block.php:14
+msgid "Team"
+msgstr ""
+
+#: blocks/team/block.php:15
+msgid "A photo beside a heading, and below it up to four people with photo, name, job and one sentence."
+msgstr ""
+
+#: blocks/team/block.php:23
+#: inc/fields.php:75
+#: inc/fields.php:95
+#: inc/venue-fields.php:74
+msgid "Link"
+msgstr ""
+
+#: blocks/team/block.php:29
+#: patterns/section-team.php:15
+msgid "The people who cook for you"
+msgstr ""
+
+#: blocks/team/block.php:31
+msgid "Head chef"
+msgstr ""
+
+#: blocks/team/block.php:32
+msgid "Lights the fire every morning and stays until the last plate."
+msgstr ""
+
+#: blocks/visit/block.php:14
+msgid "Visit us"
+msgstr ""
+
+#: blocks/visit/block.php:15
+msgid "How to find you, with address and hours from Venue details."
+msgstr ""
+
+#: inc/bindings.php:87
+#: inc/bindings.php:88
+msgid "Add your address under Venue details."
+msgstr ""
+
+#: inc/bindings.php:89
+msgid "Add a map link under Venue details."
+msgstr ""
+
+#: inc/bindings.php:90
+#: inc/bindings.php:91
+msgid "Add your hours under Venue details."
+msgstr ""
+
+#: inc/bindings.php:92
+msgid "Say under Venue details how guests reserve."
+msgstr ""
+
+#: inc/bindings.php:93
+msgid "Add your phone number under Venue details."
+msgstr ""
+
+#: inc/bindings.php:94
+msgid "Add your email under Venue details."
+msgstr ""
+
+#: inc/bindings.php:112
+#: inc/venue-fields.php:174
+msgid "Venue details"
+msgstr ""
+
+#: inc/bindings.php:119
+#: inc/content.php:16
+msgid "Dish"
+msgstr ""
+
+#: inc/blocks.php:46
+msgid "View Easy SVG Pro"
+msgstr ""
+
+#: inc/content.php:17
+msgid "Add dish"
+msgstr ""
+
+#: inc/content.php:18
+msgid "Edit dish"
+msgstr ""
+
+#: inc/content.php:36
+msgid "Course"
+msgstr ""
+
+#: inc/content.php:37
+msgid "Add course"
+msgstr ""
+
+#: inc/credit.php:13
+msgid "AI generated"
+msgstr ""
+
+#: inc/credit.php:14
+msgid "AI modified"
+msgstr ""
+
+#: inc/credit.php:60
+msgid "Not specified"
+msgstr ""
+
+#: inc/credit.php:66
+#: inc/credit.php:157
+msgid "Photo credit"
+msgstr ""
+
+#: inc/credit.php:68
+msgid "The name that is shown on the picture."
+msgstr ""
+
+#: inc/credit.php:71
+#: inc/icons.php:76
+msgid "AI"
+msgstr ""
+
+#: inc/credit.php:74
+msgid "Choose this for pictures that look real but were made or changed with AI. The sign is always visible."
+msgstr ""
+
+#. translators: %s: name of the photographer
+#: inc/credit.php:133
+#, php-format
+msgid "Photo: %s"
+msgstr ""
+
+#: inc/dish-fields.php:13
+msgid "Gluten"
+msgstr ""
+
+#: inc/dish-fields.php:14
+msgid "Crustaceans"
+msgstr ""
+
+#: inc/dish-fields.php:15
+msgid "Egg"
+msgstr ""
+
+#: inc/dish-fields.php:16
+msgid "Fish"
+msgstr ""
+
+#: inc/dish-fields.php:17
+msgid "Peanuts"
+msgstr ""
+
+#: inc/dish-fields.php:18
+msgid "Soy"
+msgstr ""
+
+#: inc/dish-fields.php:19
+msgid "Milk"
+msgstr ""
+
+#: inc/dish-fields.php:20
+msgid "Tree nuts"
+msgstr ""
+
+#: inc/dish-fields.php:21
+msgid "Celery"
+msgstr ""
+
+#: inc/dish-fields.php:22
+msgid "Mustard"
+msgstr ""
+
+#: inc/dish-fields.php:23
+msgid "Sesame"
+msgstr ""
+
+#: inc/dish-fields.php:24
+msgid "Sulphites"
+msgstr ""
+
+#: inc/dish-fields.php:25
+msgid "Lupin"
+msgstr ""
+
+#: inc/dish-fields.php:26
+msgid "Molluscs"
+msgstr ""
+
+#: inc/dish-fields.php:32
+msgid "Vegetarian"
+msgstr ""
+
+#: inc/dish-fields.php:33
+msgid "Vegan"
+msgstr ""
+
+#: inc/dish-fields.php:41
+msgid "Pricing"
+msgstr ""
+
+#: inc/dish-fields.php:43
+msgid "One price"
+msgstr ""
+
+#: inc/dish-fields.php:44
+msgid "Two sizes"
+msgstr ""
+
+#: inc/dish-fields.php:45
+#: inc/menu.php:153
+msgid "On request"
+msgstr ""
+
+#: inc/dish-fields.php:51
+msgid "First size"
+msgstr ""
+
+#: inc/dish-fields.php:52
+msgid "For example Glass."
+msgstr ""
+
+#: inc/dish-fields.php:57
+#: inc/dish-list.php:14
+msgid "Price"
+msgstr ""
+
+#: inc/dish-fields.php:58
+msgid "Only the number. The currency comes from Venue details."
+msgstr ""
+
+#: inc/dish-fields.php:63
+msgid "Second size"
+msgstr ""
+
+#: inc/dish-fields.php:64
+msgid "For example Bottle."
+msgstr ""
+
+#: inc/dish-fields.php:69
+msgid "Second price"
+msgstr ""
+
+#: inc/dish-fields.php:74
+msgid "Description"
+msgstr ""
+
+#: inc/dish-fields.php:75
+msgid "One line for the menu. The text above is for the page of the dish."
+msgstr ""
+
+#: inc/dish-fields.php:80
+#: inc/menu.php:198
+msgid "Sold out"
+msgstr ""
+
+#: inc/dish-fields.php:81
+msgid "Sold out. The dish stays on the menu and says so."
+msgstr ""
+
+#: inc/dish-fields.php:85
+msgid "When it is back"
+msgstr ""
+
+#: inc/dish-fields.php:86
+msgid "For example Back on Thursday."
+msgstr ""
+
+#: inc/dish-fields.php:91
+msgid "House dish"
+msgstr ""
+
+#: inc/dish-fields.php:92
+msgid "House dish. The block House dishes shows it, if it has a photo."
+msgstr ""
+
+#: inc/dish-fields.php:97
+msgid "1 comes first. Without a number it follows after the others."
+msgstr ""
+
+#: inc/dish-fields.php:103
+msgid "Diet and allergens"
+msgstr ""
+
+#: inc/dish-fields.php:107
+msgid "Diet"
+msgstr ""
+
+#: inc/dish-fields.php:108
+msgid "Guests can filter the menu by it."
+msgstr ""
+
+#: inc/dish-fields.php:109
+msgid "No label"
+msgstr ""
+
+#: inc/dish-fields.php:114
+msgid "Allergens"
+msgstr ""
+
+#: inc/dish-fields.php:130
+#: patterns/footer.php:37
+#: patterns/footer.php:39
+msgid "On the menu"
+msgstr ""
+
+#: inc/dish-list.php:15
+msgid "Availability"
+msgstr ""
+
+#: inc/dish-list.php:26
+msgid "Available"
+msgstr ""
+
+#: inc/fields.php:34
+msgid "Content"
+msgstr ""
+
+#: inc/fields.php:47
+msgid "At least 2000 pixels wide. The section also works without a picture."
+msgstr ""
+
+#: inc/fields.php:52
+msgid "Keep in view"
+msgstr ""
+
+#: inc/fields.php:53
+msgid "Small screens cut the picture. Choose the part that has to stay."
+msgstr ""
+
+#: inc/fields.php:56
+msgid "Center"
+msgstr ""
+
+#: inc/fields.php:78
+msgid "Button"
+msgstr ""
+
+#: inc/fields.php:79
+msgid "The reservation button follows Venue details, so you change it in one place."
+msgstr ""
+
+#: inc/fields.php:81
+msgid "None"
+msgstr ""
+
+#: inc/fields.php:82
+msgid "Reservation"
+msgstr ""
+
+#: inc/fields.php:83
+msgid "My own link"
+msgstr ""
+
+#: inc/fields.php:96
+msgid "The link text is the text of the button."
+msgstr ""
+
+#: inc/fields.php:111
+msgid "This icon picker is part of Easy SVG Pro, a paid plugin."
+msgstr ""
+
+#: inc/fields.php:112
+msgid "Easy SVG Pro, a paid plugin, replaces this list with an icon picker."
+msgstr ""
+
+#: inc/fields.php:117
+msgid "Icon"
+msgstr ""
+
+#. translators: %d: number of the entry
+#: inc/fields.php:133
+#, php-format
+msgid "Entry %d"
+msgstr ""
+
+#: inc/fields.php:135
+msgid "Title"
+msgstr ""
+
+#: inc/fields.php:136
+#: inc/fields.php:155
+msgid "Sentence"
+msgstr ""
+
+#. translators: %d: number of the person
+#: inc/fields.php:151
+#, php-format
+msgid "Person %d"
+msgstr ""
+
+#: inc/fields.php:152
+msgid "Photo"
+msgstr ""
+
+#: inc/fields.php:152
+msgid "Upright, with the face in the upper half."
+msgstr ""
+
+#: inc/fields.php:153
+msgid "Without a name the person is not shown."
+msgstr ""
+
+#: inc/fields.php:154
+#: patterns/section-team.php:18
+#: patterns/section-team.php:21
+msgid "Job"
+msgstr ""
+
+#. translators: %d: number of the question
+#: inc/fields.php:170
+#, php-format
+msgid "Question %d"
+msgstr ""
+
+#: inc/fields.php:171
+msgid "Question"
+msgstr ""
+
+#: inc/fields.php:171
+msgid "Only a question with an answer is shown."
+msgstr ""
+
+#: inc/fields.php:172
+msgid "Answer"
+msgstr ""
+
+#: inc/fields.php:187
+msgid "Add courses under Dishes first. Then you can choose here which of them to show."
+msgstr ""
+
+#: inc/fields.php:195
+msgid "Type a course to add it. The page keeps your order. Leave empty to show all."
+msgstr ""
+
+#. translators: %s: opening times, such as 17:00 to 23:00.
+#: inc/hours.php:36
+msgid "Closed today"
+msgstr ""
+
+#. translators: %s: opening times, such as 17:00 to 23:00.
+#: inc/hours.php:36
+#, php-format
+msgid "Today from %s"
+msgstr ""
+
+#. translators: 1: opening time, 2: closing time.
+#: inc/hours.php:64
+#, php-format
+msgid "%1$s to %2$s"
+msgstr ""
+
+#: inc/hours.php:71
+#: inc/venue-fields.php:35
+msgid "Closed"
+msgstr ""
+
+#. translators: 1: weekday, 2: the weekday after it.
+#: inc/hours.php:112
+#, php-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#: inc/hours.php:114
+msgid "Every day"
+msgstr ""
+
+#. translators: 1: first weekday, 2: last weekday.
+#: inc/hours.php:117
+#, php-format
+msgctxt "weekdays"
+msgid "%1$s to %2$s"
+msgstr ""
+
+#. translators: 1: weekday, 2: time.
+#: inc/hours.php:159
+#, php-format
+msgid "Opens %1$s at %2$s"
+msgstr ""
+
+#. translators: %s: time.
+#: inc/hours.php:162
+#, php-format
+msgid "Opens today at %s"
+msgstr ""
+
+#. translators: %s: time.
+#: inc/hours.php:166
+#, php-format
+msgid "Open until %s"
+msgstr ""
+
+#: inc/list-end.php:22
+msgid "We found nothing here. The menu shows what we serve."
+msgstr ""
+
+#: inc/list-end.php:27
+#: patterns/hidden-404.php:28
+#: patterns/section-hero.php:18
+msgid "See the menu"
+msgstr ""
+
+#: inc/menu.php:91
+msgid "There are no dishes yet."
+msgstr ""
+
+#. translators: %s: list of allergens.
+#: inc/menu.php:186
+#, php-format
+msgid "Contains %s"
+msgstr ""
+
+#: inc/menu.php:285
+msgid "Filter the menu"
+msgstr ""
+
+#: inc/navigation.php:13
+msgid "Header, also as the menu of a phone"
+msgstr ""
+
+#: inc/navigation.php:14
+msgid "Footer, first column"
+msgstr ""
+
+#: inc/navigation.php:15
+msgid "Footer, second column"
+msgstr ""
+
+#: inc/navigation.php:16
+msgid "Last line of the footer"
+msgstr ""
+
+#: inc/navigation.php:82
+msgid "Main menu"
+msgstr ""
+
+#: inc/navigation.php:83
+msgid "Menu for small screens"
+msgstr ""
+
+#. translators: %s: link to the plugin Easy Fields.
+#: inc/notice.php:18
+#, php-format
+msgid "Kerbit needs the plugin %s to edit dishes, venue details and block fields. Your content is kept. Install and activate the plugin to edit it again."
+msgstr ""
+
+#. translators: 1: a sentence about a dish or a course, 2: name of the restaurant.
+#: inc/schema.php:86
+#, php-format
+msgid "%1$s On the menu of %2$s."
+msgstr ""
+
+#. translators: 1: a sentence about a dish, 2: name of the restaurant, 3: name of a course.
+#: inc/schema.php:88
+#, php-format
+msgid "%1$s On the menu of %2$s under %3$s."
+msgstr ""
+
+#: inc/setup.php:83
+msgid "Kerbit sections"
+msgstr ""
+
+#: inc/setup.php:84
+msgid "Kerbit pages"
+msgstr ""
+
+#: inc/setup.php:85
+msgid "Panel"
+msgstr ""
+
+#: inc/setup.php:86
+msgid "Mosaic"
+msgstr ""
+
+#: inc/setup.php:87
+msgid "Quiet"
+msgstr ""
+
+#: inc/site-plan.php:14
+msgid "How the website of the restaurant is built."
+msgstr ""
+
+#: inc/site-plan.php:22
+msgid "Get the plan of the website"
+msgstr ""
+
+#: inc/site-plan.php:23
+msgid "Returns how this website is built: its pages with purpose, template and blocks, what every block is for, the keys of the page \"Venue details\", the menus with their fixed names, where colors, font and logo are set, and which example content nobody has changed yet. Read it first when you turn the theme into another website. Then write with the abilities of Easy Fields: update-options-values, set-block-values, build-page and set-menu."
+msgstr ""
+
+#: inc/site-plan.php:56
+msgid "The excerpt of the page. Search engines show it."
+msgstr ""
+
+#: inc/site-plan.php:59
+msgid "In the order of the page, without the blocks inside them."
+msgstr ""
+
+#: inc/site-plan.php:64
+msgid "The page of the details, for easy-fields/update-options-values."
+msgstr ""
+
+#: inc/site-plan.php:68
+msgid "The theme finds the menu by this name, send it to set-menu as it is."
+msgstr ""
+
+#: inc/site-plan.php:118
+msgid "Colors"
+msgstr ""
+
+#: inc/site-plan.php:118
+msgid "settings.color.palette in theme.json of a child theme, or Site Editor, Styles, Colors. Keep the slugs, every block uses them."
+msgstr ""
+
+#: inc/site-plan.php:119
+msgid "Font"
+msgstr ""
+
+#: inc/site-plan.php:119
+msgid "settings.typography.fontFamilies in theme.json of a child theme, or Site Editor, Styles, Typography. Keep the slugs."
+msgstr ""
+
+#: inc/site-plan.php:120
+msgid "Logo"
+msgstr ""
+
+#: inc/site-plan.php:120
+msgid "Site Editor, Patterns, Header and Footer: put the block Site Logo in the place of the icon with the oak leaf. The name beside it is the site title."
+msgstr ""
+
+#: inc/site-plan.php:121
+msgid "Settings, General: site title and tagline."
+msgstr ""
+
+#: inc/venue-fields.php:17
+msgid "Contact"
+msgstr ""
+
+#: inc/venue-fields.php:18
+msgid "Street and number"
+msgstr ""
+
+#: inc/venue-fields.php:19
+msgid "Postcode and city"
+msgstr ""
+
+#: inc/venue-fields.php:20
+#: inc/venue-fields.php:72
+msgid "Phone"
+msgstr ""
+
+#: inc/venue-fields.php:21
+#: inc/venue-fields.php:73
+msgid "Email"
+msgstr ""
+
+#: inc/venue-fields.php:22
+msgid "Link to the map"
+msgstr ""
+
+#: inc/venue-fields.php:36
+msgid "Once"
+msgstr ""
+
+#: inc/venue-fields.php:37
+msgid "Twice, with a break"
+msgstr ""
+
+#: inc/venue-fields.php:41
+msgid "From"
+msgstr ""
+
+#: inc/venue-fields.php:44
+msgid "To"
+msgstr ""
+
+#: inc/venue-fields.php:45
+msgid "A time after midnight counts as the next day."
+msgstr ""
+
+#: inc/venue-fields.php:48
+msgid "From, after the break"
+msgstr ""
+
+#: inc/venue-fields.php:49
+msgid "To, after the break"
+msgstr ""
+
+#: inc/venue-fields.php:66
+msgid "Reservations"
+msgstr ""
+
+#: inc/venue-fields.php:69
+msgid "Guests reserve by"
+msgstr ""
+
+#: inc/venue-fields.php:70
+msgid "Every reservation button of the website follows this choice."
+msgstr ""
+
+#: inc/venue-fields.php:75
+msgid "Not at all"
+msgstr ""
+
+#: inc/venue-fields.php:81
+msgid "Phone for reservations"
+msgstr ""
+
+#: inc/venue-fields.php:82
+msgid "Leave empty to use the number under Contact."
+msgstr ""
+
+#: inc/venue-fields.php:87
+msgid "Email for reservations"
+msgstr ""
+
+#: inc/venue-fields.php:88
+msgid "Leave empty to use the address under Contact."
+msgstr ""
+
+#: inc/venue-fields.php:93
+msgid "Address of your booking page"
+msgstr ""
+
+#: inc/venue-fields.php:98
+msgid "Text of the button"
+msgstr ""
+
+#: inc/venue-fields.php:99
+msgid "Reserve a table"
+msgstr ""
+
+#: inc/venue-fields.php:112
+msgid "Notice above the header"
+msgstr ""
+
+#: inc/venue-fields.php:113
+msgid "For holidays or a private party."
+msgstr ""
+
+#: inc/venue-fields.php:118
+msgid "Last day"
+msgstr ""
+
+#: inc/venue-fields.php:119
+msgid "The notice disappears by itself after this day."
+msgstr ""
+
+#: inc/venue-fields.php:127
+msgid "Prices"
+msgstr ""
+
+#: inc/venue-fields.php:128
+msgid "Currency sign"
+msgstr ""
+
+#: inc/venue-fields.php:131
+msgid "Place of the sign"
+msgstr ""
+
+#: inc/venue-fields.php:133
+msgid "After the price"
+msgstr ""
+
+#: inc/venue-fields.php:134
+msgid "Before the price"
+msgstr ""
+
+#: inc/venue.php:61
+msgid "Show on the map"
+msgstr ""
+
+#: patterns/footer-compact.php
+msgctxt "Pattern title"
+msgid "Footer in one line"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer with navigation, contact and legal links"
+msgstr ""
+
+#: patterns/footer.php:13
+msgid "Privacy policy"
+msgstr ""
+
+#: patterns/footer.php:31
+#: patterns/footer.php:33
+msgid "Explore"
+msgstr ""
+
+#: patterns/footer.php:66
+msgid "Legal"
+msgstr ""
+
+#: patterns/header-centered.php
+msgctxt "Pattern title"
+msgid "Header with the name in the middle"
+msgstr ""
+
+#: patterns/hidden-404.php
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr ""
+
+#: patterns/hidden-404.php:18
+msgid "This table is empty"
+msgstr ""
+
+#: patterns/hidden-404.php:22
+msgid "The page you are looking for has moved, or it was never here."
+msgstr ""
+
+#: patterns/hidden-404.php:32
+msgid "Go to the start page"
+msgstr ""
+
+#: patterns/hidden-404.php:35
+#: patterns/hidden-search.php:10
+msgctxt "search label"
+msgid "Search"
+msgstr ""
+
+#: patterns/hidden-404.php:35
+msgctxt "search placeholder"
+msgid "Search the website"
+msgstr ""
+
+#: patterns/hidden-404.php:35
+#: patterns/hidden-search.php:10
+msgctxt "search button"
+msgid "Search"
+msgstr ""
+
+#: patterns/hidden-house-dishes.php
+msgctxt "Pattern title"
+msgid "More house dishes"
+msgstr ""
+
+#: patterns/hidden-house-dishes.php:16
+msgid "More house dishes"
+msgstr ""
+
+#: patterns/hidden-journal-list.php
+msgctxt "Pattern title"
+msgid "Journal list"
+msgstr ""
+
+#: patterns/hidden-journal-more.php
+msgctxt "Pattern title"
+msgid "More from the journal"
+msgstr ""
+
+#: patterns/hidden-journal-more.php:14
+msgid "More from the journal"
+msgstr ""
+
+#: patterns/hidden-journal-title.php
+msgctxt "Pattern title"
+msgid "Journal title"
+msgstr ""
+
+#: patterns/hidden-journal-title.php:11
+msgid "Journal"
+msgstr ""
+
+#: patterns/hidden-menu-title.php
+msgctxt "Pattern title"
+msgid "Menu title"
+msgstr ""
+
+#: patterns/hidden-post-end.php
+msgctxt "Pattern title"
+msgid "End of a post"
+msgstr ""
+
+#: patterns/hidden-post-end.php:12
+msgid "Earlier"
+msgstr ""
+
+#: patterns/hidden-post-end.php:13
+msgid "Later"
+msgstr ""
+
+#: patterns/hidden-search-list.php
+msgctxt "Pattern title"
+msgid "Search results"
+msgstr ""
+
+#: patterns/hidden-search.php
+msgctxt "Pattern title"
+msgid "Search form"
+msgstr ""
+
+#: patterns/hidden-search.php:10
+msgctxt "search placeholder"
+msgid "Search again"
+msgstr ""
+
+#: patterns/page-about.php
+msgctxt "Pattern title"
+msgid "About page"
+msgstr ""
+
+#: patterns/page-about.php:17
+msgid "About us"
+msgstr ""
+
+#: patterns/page-about.php:18
+msgid "Say who runs the place and how it started."
+msgstr ""
+
+#: patterns/page-home.php
+msgctxt "Pattern title"
+msgid "Start page"
+msgstr ""
+
+#: patterns/page-menu.php
+msgctxt "Pattern title"
+msgid "Menu page"
+msgstr ""
+
+#: patterns/page-menu.php:18
+msgid "Say how often the menu changes."
+msgstr ""
+
+#: patterns/page-visit.php
+msgctxt "Pattern title"
+msgid "Visit page"
+msgstr ""
+
+#: patterns/page-visit.php:17
+msgid "Visit"
+msgstr ""
+
+#: patterns/page-visit.php:18
+msgid "Say where guests find you."
+msgstr ""
+
+#: patterns/section-courses.php
+msgctxt "Pattern title"
+msgid "Index of courses"
+msgstr ""
+
+#: patterns/section-cta.php
+msgctxt "Pattern title"
+msgid "Call to action"
+msgstr ""
+
+#: patterns/section-cta.php:16
+msgid "Say how guests reach you at short notice."
+msgstr ""
+
+#: patterns/section-gallery.php
+msgctxt "Pattern title"
+msgid "Gallery"
+msgstr ""
+
+#: patterns/section-gallery.php:13
+msgid "A look inside"
+msgstr ""
+
+#: patterns/section-gallery.php:16
+msgid "Six photos of the kitchen, the plates and the room say more than a long text."
+msgstr ""
+
+#: patterns/section-hero.php
+msgctxt "Pattern title"
+msgid "Opening with a large picture"
+msgstr ""
+
+#: patterns/section-hero.php:16
+msgid "Say in one sentence what guests can expect."
+msgstr ""
+
+#: patterns/section-house-dishes.php
+msgctxt "Pattern title"
+msgid "House dishes to slide through"
+msgstr ""
+
+#: patterns/section-house-dishes.php:16
+msgid "Mark a dish as house dish and give it a photo. It then shows up here."
+msgstr ""
+
+#: patterns/section-menu.php
+msgctxt "Pattern title"
+msgid "Menu on a panel"
+msgstr ""
+
+#: patterns/section-menu.php:17
+msgid "Ask us about allergens before you order."
+msgstr ""
+
+#: patterns/section-questions.php
+msgctxt "Pattern title"
+msgid "Questions"
+msgstr ""
+
+#: patterns/section-questions.php:16
+msgid "What do guests ask you most?"
+msgstr ""
+
+#: patterns/section-questions.php:17
+msgid "Answer it here in one or two sentences."
+msgstr ""
+
+#: patterns/section-questions.php:18
+msgid "What should they know before they come?"
+msgstr ""
+
+#: patterns/section-questions.php:19
+msgid "Write it the way you would say it at the door."
+msgstr ""
+
+#: patterns/section-quote.php
+msgctxt "Pattern title"
+msgid "Quote"
+msgstr ""
+
+#: patterns/section-quote.php:15
+msgid "Put a sentence here that a guest really said."
+msgstr ""
+
+#: patterns/section-quote.php:16
+msgid "Name of the guest"
+msgstr ""
+
+#: patterns/section-story.php
+msgctxt "Pattern title"
+msgid "Story beside a picture"
+msgstr ""
+
+#: patterns/section-story.php:16
+msgid "Tell guests what makes your kitchen yours, and who stands in it."
+msgstr ""
+
+#: patterns/section-team.php
+msgctxt "Pattern title"
+msgid "Team"
+msgstr ""
+
+#: patterns/section-team.php:16
+msgid "Say in one or two sentences who looks after your guests."
+msgstr ""
+
+#: patterns/section-team.php:17
+msgid "First name"
+msgstr ""
+
+#: patterns/section-team.php:19
+#: patterns/section-team.php:22
+msgid "One personal sentence about this person."
+msgstr ""
+
+#: patterns/section-team.php:20
+msgid "Second name"
+msgstr ""
+
+#: patterns/section-visit.php
+msgctxt "Pattern title"
+msgid "Address and opening hours"
+msgstr ""
+
+#: patterns/section-visit.php:16
+msgid "Name the nearest stop and say whether the entrance is step free."
+msgstr ""
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Shade"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Raised background"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Quiet text"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Lines"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Panel"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Text on a panel"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Quiet text on a panel"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Accent on a panel"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Dark behind photos"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Text on photos"
+msgstr ""
+
+#: theme.json
+#: styles/hearth.json
+#: styles/linen.json
+#: styles/olive.json
+msgctxt "Color name"
+msgid "Accent on photos"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Jost"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Platypi"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Name"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Card"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Beside a picture"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Section"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Page title"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header over a photo"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Menu on small screens"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page of sections"
+msgstr ""
+
+#: styles/hearth.json
+msgctxt "Style variation name"
+msgid "Hearth"
+msgstr ""
+
+#: styles/linen.json
+msgctxt "Style variation name"
+msgid "Linen"
+msgstr ""
+
+#: styles/olive.json
+msgctxt "Style variation name"
+msgid "Olive"
+msgstr ""

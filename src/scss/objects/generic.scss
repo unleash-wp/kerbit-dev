@@ -1,0 +1,16 @@
+@use "../tools" as *;
+
+// The calm start for everything inside our blocks. :where() has no weight, so every other rule wins.
+:where([class*="wp-block-uwp-"]),
+:where([class*="wp-block-uwp-"]) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dd, figure, blockquote) {
+	margin: 0;
+}
+
+:where([class*="wp-block-uwp-"]) :where(p, figcaption) {
+	@include long-words;
+}
+
+:where([class*="wp-block-uwp-"]) :where(img) {
+	display: block;
+	max-width: 100%;
+}

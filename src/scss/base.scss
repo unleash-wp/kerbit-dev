@@ -1,0 +1,537 @@
+@use "tools" as *;
+
+// The system font takes the width of ours, so no line moves when ours arrives.
+@font-face {
+	font-family: "Platypi Fallback";
+	src: local("Georgia");
+	size-adjust: 109%;
+}
+
+@font-face {
+	font-family: "Jost Fallback";
+	src: local("Arial");
+	size-adjust: 95%;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+// The admin bar stays in view only on wider screens.
+:root {
+	--uwp-kerbit-top: var(--wp-admin--admin-bar--height, 0rem);
+	--uwp-kerbit-scroll-padding: calc(6rem + var(--uwp-kerbit-top));
+
+	@media (max-width: 37.5rem) {
+		--uwp-kerbit-top: 0rem;
+	}
+}
+
+html {
+	scroll-padding-top: var(--uwp-kerbit-scroll-padding);
+
+	// While a page loads it is short. The scrollbar is there from the start, so nothing moves sideways.
+	overflow-y: scroll;
+
+	// The open menu hides it. The page behind keeps its width.
+	&.has-modal-open {
+		scrollbar-gutter: stable;
+	}
+
+	@include motion {
+		scroll-behavior: smooth;
+	}
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	overflow-wrap: break-word;
+	accent-color: var(--wp--preset--color--accent);
+}
+
+h1,
+h2,
+h3,
+h4,
+figcaption {
+	text-wrap: balance;
+}
+
+// A size picked in the editor brings its line height along.
+.has-xx-large-font-size {
+	line-height: var(--wp--custom--title--display--line);
+}
+
+.has-x-large-font-size,
+.has-side-font-size {
+	line-height: var(--wp--custom--title--section--line);
+}
+
+// No word stands alone on the last line. Short introductions get lines of equal length from uwp-text--balance.
+p,
+li {
+	text-wrap: pretty;
+
+	@include long-words;
+}
+
+::selection {
+	background-color: var(--wp--preset--color--ember);
+	color: var(--wp--preset--color--smoke);
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+	outline: 0.25rem solid var(--wp--preset--color--accent);
+	outline-offset: 0.25rem;
+}
+
+// Sections and footer follow each other without a gap.
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+.uwp-kerbit-header {
+	padding-block: var(--wp--preset--spacing--30);
+
+	// Two menus are in the header: a row for wide screens, a button for the others.
+	@media (max-width: #{$desktop - 0.25rem}) {
+		.uwp-kerbit-header__row {
+			display: none;
+		}
+	}
+
+	// When the row gets full, the status goes first. The hero then shows it.
+	@media (max-width: 74.75rem) {
+		.wp-block-uwp-kerbit-status:not(.uwp-kerbit-overlay *) {
+			display: none;
+		}
+	}
+
+	@include from($desktop) {
+		.uwp-kerbit-header__button {
+			display: none;
+		}
+	}
+
+	// The quick bar has this button on a phone.
+	@media (max-width: #{$tablet - 0.25rem}) {
+		.wp-block-uwp-kerbit-reserve:not(.uwp-kerbit-overlay *) {
+			display: none;
+		}
+	}
+}
+
+.uwp-kerbit-header--over-photo {
+	@include on-photo;
+}
+
+// The header never changes its size. The script only lets it leave and return as a whole.
+.uwp-kerbit-header--sticky:not(.block-editor-block-list__block) {
+	position: sticky;
+	inset-block-start: var(--uwp-kerbit-top);
+	z-index: var(--wp--custom--layer--header);
+	height: 5rem;
+	padding-block: 0;
+	background-color: transparent;
+
+	@include motion {
+		transition: transform var(--wp--custom--motion--fast) var(--wp--custom--motion--ease-out);
+	}
+
+	&.uwp-kerbit-header--over-photo {
+		margin-block-end: -5rem;
+	}
+
+	> .wp-block-group {
+		height: 100%;
+	}
+
+	&::before {
+		@include fill;
+
+		z-index: -1;
+		background-color: var(--wp--preset--color--base);
+		box-shadow: var(--wp--custom--shadow--header);
+		content: "";
+
+		@include motion {
+			transition: opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease-out);
+		}
+	}
+
+	// Without the script the ground stays, because the header then covers text.
+	@media (scripting: enabled) {
+		&:not(.is-solid, .is-away:has(:focus-visible, .uwp-kerbit-header__row [aria-expanded="true"], .is-menu-open))::before {
+			opacity: 0;
+		}
+	}
+
+	@include motion {
+		&.is-away::before {
+			transition: none;
+		}
+
+		// It waits for the keyboard and for an open menu, which a moved parent would trap.
+		&.is-away:not(:has(:focus-visible, .uwp-kerbit-header__row [aria-expanded="true"], .is-menu-open)) {
+			transform: translateY(calc(-100% - 2rem)); // Its shadow leaves too.
+		}
+	}
+
+	// Focus in the header, such as after the menu closes, would scroll the page to the top.
+	:is(a, button) {
+		scroll-margin-block-start: calc(-1 * var(--uwp-kerbit-scroll-padding));
+	}
+}
+
+// Without a box of its own the header can stick to the whole page.
+header:has(> .uwp-kerbit-header--sticky) {
+	display: contents;
+}
+
+.uwp-kerbit-footer {
+	// The headings of the columns are in the font of the text.
+	.uwp-title {
+		--uwp-title-color: var(--wp--preset--color--accent);
+		--uwp-title-font: var(--wp--preset--font-family--body);
+		--uwp-title-size: var(--wp--preset--font-size--small);
+		--uwp-title-tracking: 0;
+		--uwp-title-line: var(--wp--custom--text--line);
+	}
+
+	padding-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--30);
+
+	// The quick bar covers the lower edge on a phone.
+	@media (max-width: #{$tablet - 0.25rem}) {
+		padding-block-end: 6rem;
+	}
+
+	// Two columns on a phone, four on a wide screen.
+	&__main {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--wp--preset--spacing--40) 1.5rem;
+		font-size: var(--wp--preset--font-size--small);
+
+		> * {
+			margin: 0;
+		}
+
+		p {
+			margin: 0;
+		}
+
+		.wp-block-navigation-item__content {
+			padding-block: 0;
+		}
+
+		.wp-block-navigation-item__label,
+		.uwp-kerbit-footer__list p {
+			padding-block: 0.25rem;
+			line-height: var(--wp--custom--text--line); // Room for a finger.
+
+			@include from($tablet) {
+				line-height: $list-line;
+			}
+		}
+
+		// Weak on purpose, so the line of the current page wins.
+		:where(a:not(.has-icon, .wp-block-navigation-item__content)) {
+			@include quiet-link;
+		}
+
+		@include from($tablet) {
+			grid-template-columns: 1fr 1fr 1.5fr;
+		}
+
+		@include from($desktop) {
+			grid-template-columns: 5fr 2.5fr 2.5fr 3.5fr;
+			gap: var(--wp--preset--spacing--50);
+		}
+	}
+
+	&__lead {
+		@media (width < #{$desktop}) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	&__column--wide {
+		@media (width < #{$tablet}) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	&__lead .wp-block-site-tagline {
+		max-width: 20rem;
+		text-wrap: balance;
+	}
+
+	&__end {
+		padding-block-start: var(--wp--preset--spacing--30);
+		border-block-start: $line-width solid $line-color;
+		color: var(--wp--preset--color--muted);
+	}
+}
+
+// With very large type on a phone the name needs the room of the leaf, and it never breaks inside a word.
+.uwp-kerbit-brand {
+	.wp-block-site-title {
+		min-width: min-content;
+		overflow-wrap: normal;
+	}
+
+	@include below(16rem) {
+		.uwp-kerbit-brand__mark {
+			display: none;
+		}
+	}
+}
+
+.wp-block-site-title a {
+	display: inline-block;
+	padding-block: 0.5rem;
+
+	// The name leads home. On the start page itself it needs no line.
+	&[aria-current]:not(:hover, :focus-visible) {
+		--uwp-link-line: 0%;
+	}
+}
+
+.wp-block-term-description {
+	> p {
+		text-wrap: balance;
+	}
+}
+
+// The pages of a list and of comments, each number wide enough for a finger.
+.page-numbers {
+	display: inline-block;
+	min-width: 2rem;
+	padding-block: 0.25rem;
+	text-align: center;
+}
+
+.uwp-kerbit-page-title {
+	padding-block: var(--wp--preset--spacing--50);
+
+	// The way back starts on one line on every page, see the short hero.
+	@include from($desktop) {
+		padding-block-start: var(--wp--preset--spacing--40);
+	}
+
+	// Name and description of a course side by side.
+	&:has(> .wp-block-term-description) {
+		@include from($desktop) {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 2rem var(--wp--preset--spacing--60);
+			align-items: end;
+
+			> * {
+				margin: 0;
+			}
+
+			> .wp-block-breadcrumbs {
+				grid-column: 1 / -1;
+			}
+
+			> .wp-block-term-description {
+				max-width: 30rem;
+				padding-block-end: 0.5rem;
+			}
+		}
+	}
+
+	> .uwp-kerbit-categories {
+		grid-column: 1 / -1;
+	}
+
+	// The card of the menu follows, and it has its own space above.
+	&:has(+ .wp-block-uwp-kerbit-menu) {
+		padding-block-end: 0;
+	}
+}
+
+// The way back, quiet above the headline. The words of the current page are no link.
+.wp-block-breadcrumbs {
+	font-size: var(--wp--preset--font-size--small);
+
+	a {
+		display: inline-block;
+		padding-block: 0.25rem;
+		color: var(--wp--preset--color--muted);
+
+		@include quiet-link;
+	}
+
+	[aria-current] {
+		font-weight: $medium;
+	}
+}
+
+// Nothing in the content lies above the header, whatever number a block or a plugin uses.
+main {
+	isolation: isolate;
+}
+
+// Every page keeps the same distance to the footer.
+main > .alignwide:last-child {
+	padding-block-end: var(--wp--preset--spacing--60);
+}
+
+// Credits: small pictures, and on a phone the cells of a row stand below each other beside the picture.
+.uwp-kerbit-credits {
+	img {
+		display: block;
+		width: 5rem;
+		height: 5rem;
+		object-fit: cover;
+	}
+
+	table {
+		border-collapse: collapse;
+	}
+
+	:is(th, td) {
+		padding: 0.75rem 1.5rem 0.75rem 0;
+		border: 0;
+		border-block-end: $line-width solid $line-color;
+		text-align: start;
+		text-wrap: balance;
+	}
+
+	thead {
+		border: 0;
+	}
+
+	@media (width < #{$tablet}) {
+		thead {
+			display: none;
+		}
+
+		tr {
+			display: grid;
+			gap: 0.25rem 1.25rem;
+			justify-items: start;
+			padding-block: 1rem;
+			border-block-end: $line-width solid $line-color;
+
+			&:has(img) {
+				grid-template-columns: 5rem 1fr;
+			}
+		}
+
+		td {
+			padding: 0;
+			border: 0;
+
+			&:has(img) {
+				grid-row: 1 / span 3;
+			}
+		}
+	}
+}
+
+// Letters below the line of a large heading reach into the space that follows.
+.wp-block-post-content > h2 + * {
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.is-style-paper {
+	@include on-paper;
+}
+
+:where(input, textarea):not([type="submit"], [type="checkbox"], [type="radio"]) {
+	min-height: 3.5rem;
+	padding: 0.5rem 1rem;
+	border: $line-width solid $quiet;
+	background-color: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+.uwp-kerbit-on-photo {
+	@include on-photo;
+}
+
+.uwp-kerbit-dish-page {
+	// A few sentences about the dish, in lines of equal length.
+	.wp-block-post-content > p {
+		text-wrap: balance;
+	}
+
+	display: grid;
+	gap: var(--wp--preset--spacing--50);
+	padding-block: var(--wp--preset--spacing--50);
+
+	> * {
+		margin: 0;
+	}
+
+	@include from($desktop) {
+		padding-block-start: var(--wp--preset--spacing--40);
+	}
+
+	@include from($tablet) {
+		&:has(> .wp-block-post-featured-image) {
+			grid-template-columns: 5fr 7fr;
+			align-items: start;
+			column-gap: var(--wp--preset--spacing--60);
+		}
+	}
+}
+
+// Large enough for a finger.
+.wp-block-post-terms a {
+	display: inline-block;
+	padding-block: 0.25rem;
+}
+
+// The categories of the journal in one row, with the current one marked.
+.uwp-kerbit-categories {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	margin-block: var(--wp--preset--spacing--40) 0;
+	padding: 0;
+	list-style: none;
+
+	a {
+		display: inline-block;
+		padding-block: 0.5rem;
+		text-decoration: none;
+
+		@include quiet-link;
+
+		&[aria-current] {
+			color: var(--wp--preset--color--accent);
+		}
+	}
+}
+
+.uwp-kerbit-more {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	margin-block-start: var(--wp--preset--spacing--60);
+	padding-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--60);
+	border-block-start: $line-width solid $line-color;
+
+	// The last result of a search ends with this line already.
+	:has(> .wp-block-query > .uwp-kerbit-results) + & {
+		margin-block-start: 0;
+		border-block-start: 0;
+	}
+
+	> * {
+		margin-block: 0;
+	}
+}
+
+// The smallest phones: the name stays on one line.
+@media (max-width: 22rem) {
+	.uwp-kerbit-brand .wp-block-site-title {
+		font-size: var(--wp--preset--font-size--medium);
+	}
+}

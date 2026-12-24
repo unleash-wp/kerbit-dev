@@ -1,0 +1,25 @@
+{
+	"name": "uwp-kerbit",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Build and check scripts of the theme Kerbit. The theme itself needs no npm.",
+	"license": "SEE LICENSE IN LICENSE",
+	"scripts": {
+		"build": "npm run build:css && node bin/minify.mjs",
+		"build:css": "sass --no-source-map --style=expanded --load-path=src/scss src/scss:assets/css blocks:blocks assets/reveal:assets/reveal",
+		"watch": "npm run build:css -- --watch",
+		"lint": "npm run lint:css && npm run lint:js && npm run lint:php",
+		"lint:css": "stylelint \"{src,blocks,assets}/**/*.scss\"",
+		"lint:js": "eslint --no-error-on-unmatched-pattern \"blocks/**/*.js\" assets/js assets/editor assets/reveal tests",
+		"lint:php": "bash bin/phpcs.sh",
+		"zip": "bash bin/zip.sh"
+	},
+	"devDependencies": {
+		"@wordpress/eslint-plugin": "30.0.1",
+		"@wordpress/stylelint-config": "28.0.1",
+		"esbuild": "0.28.2",
+		"eslint": "9.39.5",
+		"sass": "2.3.0",
+		"stylelint": "18.2.0"
+	}
+}

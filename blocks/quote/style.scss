@@ -1,0 +1,28 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-quote {
+	display: grid;
+	gap: $space-40;
+
+	&__body {
+		max-width: 44rem;
+	}
+
+	// On a photo the words stand below on the left, where the picture turns dark.
+	&--picture {
+		--uwp-section-space: #{$space-50};
+		--uwp-credit-edge: #{$edge};
+
+		position: relative;
+		isolation: isolate;
+		align-content: end;
+		min-height: clamp(30rem, 72svh, 44rem);
+		overflow: clip;
+	}
+
+	&__picture {
+		--uwp-veil:
+			linear-gradient(90deg, color-mix(in srgb, #{$smoke} 90%, transparent), color-mix(in srgb, #{$smoke} 50%, transparent) 45%, transparent 75%),
+			linear-gradient(0deg, #{$page}, transparent 60%);
+	}
+}

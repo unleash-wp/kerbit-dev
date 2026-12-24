@@ -1,0 +1,89 @@
+.wp-block-image.wp-lightbox-container {
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-block-image.wp-lightbox-container img {
+    transition: scale var(--wp--custom--motion--slow, 0.8s) var(--wp--custom--motion--ease-out, ease-out);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wp-block-image.wp-lightbox-container:hover img {
+    scale: 1.06;
+  }
+}
+:root.is-viewing .wp-block-image.wp-lightbox-container img {
+  scale: none;
+  transition: none;
+}
+.wp-block-image.wp-lightbox-container .lightbox-trigger.lightbox-trigger {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: var(--wp--custom--line--width, 1px) solid var(--wp--preset--color--contrast, canvastext);
+  border-radius: var(--wp--custom--radius--round, 50%);
+  background-color: var(--wp--preset--color--base);
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-block-image.wp-lightbox-container .lightbox-trigger.lightbox-trigger {
+    transition: background-color var(--wp--custom--motion--fast, 0.35s) var(--wp--custom--motion--ease-out, ease-out);
+  }
+}
+.wp-block-image.wp-lightbox-container .lightbox-trigger.lightbox-trigger:focus-visible {
+  outline: 0.25rem solid var(--wp--preset--color--accent, currentcolor);
+  outline-offset: 0.25rem;
+}
+
+.wp-lightbox-overlay .scrim {
+  opacity: 1;
+}
+.wp-lightbox-overlay .wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button,
+.wp-lightbox-overlay .wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: var(--wp--custom--line--width, 1px) solid var(--wp--preset--color--contrast, canvastext);
+  border-radius: var(--wp--custom--radius--round, 50%);
+  background-color: var(--wp--preset--color--base);
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-lightbox-overlay .wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button,
+  .wp-lightbox-overlay .wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button {
+    transition: background-color var(--wp--custom--motion--fast, 0.35s) var(--wp--custom--motion--ease-out, ease-out);
+  }
+}
+.wp-lightbox-overlay .wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button:hover,
+.wp-lightbox-overlay .wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button:hover {
+  background-color: var(--wp--preset--color--surface);
+}
+.wp-lightbox-overlay .wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button.wp-lightbox-close-button:focus-visible,
+.wp-lightbox-overlay .wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button:focus-visible {
+  outline: 0.25rem solid var(--wp--preset--color--accent, currentcolor);
+  outline-offset: 0.25rem;
+}
+@media (min-width: 43.75rem) {
+  .wp-lightbox-overlay .wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button.wp-lightbox-navigation-button {
+    inset-block: 50% auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-lightbox-overlay.zoom.active .lightbox-image-container {
+    animation: lightbox-zoom-in calc(var(--wp--custom--motion--base, 0.5s) * 0.6) var(--wp--custom--motion--ease, ease-in-out);
+  }
+  .wp-lightbox-overlay.zoom.active .scrim,
+  .wp-lightbox-overlay.zoom.active > button {
+    animation: turn-on-visibility calc(var(--wp--custom--motion--base, 0.5s) * 0.6) var(--wp--custom--motion--ease, ease-in-out) forwards;
+  }
+  .wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .lightbox-image-container {
+    animation: lightbox-zoom-out 0.4s var(--wp--custom--motion--ease-out, ease-out) forwards;
+  }
+  .wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .scrim,
+  .wp-lightbox-overlay.zoom.show-closing-animation:not(.active) > button {
+    animation: turn-off-visibility 0.4s var(--wp--custom--motion--ease-out, ease-out) forwards;
+  }
+}

@@ -1,0 +1,149 @@
+@use "../tools" as *;
+
+// Who made a picture, in its corner, and whether AI had a part in it. The name comes when somebody asks for it, the
+// sign for AI is always there. Between them the mouse still works on the picture.
+.uwp-credit {
+	--uwp-credit-inset: var(--uwp-credit-room, 0.75rem);
+
+	position: absolute;
+	inset-block: var(--uwp-credit-start, auto) var(--uwp-credit-end, var(--uwp-credit-inset));
+	inset-inline-end: var(--uwp-credit-edge, var(--uwp-credit-inset));
+	z-index: calc(#{$raised} + 1); // The link that covers a tile lies on $raised.
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: end;
+	justify-content: end;
+	max-width: calc(100% - 2 * var(--uwp-credit-inset));
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: var(--wp--custom--text--tiny, 0.75rem);
+	font-weight: $medium;
+	line-height: var(--uwp-credit-size);
+	letter-spacing: normal;
+	pointer-events: none;
+
+	@include from($tablet) {
+		--uwp-credit-inset: var(--uwp-credit-room, 1rem);
+	}
+
+	// How high everything here is. The sign for AI also stands in a caption.
+	&,
+	&__ai {
+		--uwp-credit-size: 1.25rem;
+	}
+
+	// Stays together when the name needs a line of its own. Only a very small picture parts the two signs.
+	&__corner {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: end;
+		max-width: 100%;
+		gap: 0.5rem;
+	}
+
+	&__sign,
+	&__text {
+		box-sizing: border-box;
+		min-height: var(--uwp-credit-size);
+		color: var(--wp--preset--color--glow, white);
+
+		// As a picture, because WordPress colors every button in a picture that opens large.
+		background: linear-gradient(color-mix(in srgb, #{$smoke} 85%, transparent) 0 0);
+		border: 0;
+	}
+
+	// The size is the smallest and the largest one, because a gallery stretches every picture in it.
+	&__ai {
+		--uwp-credit-width: min(100%, var(--uwp-credit-size) * var(--uwp-credit-ratio, 1));
+
+		width: var(--uwp-credit-width);
+		min-width: var(--uwp-credit-width);
+		max-width: var(--uwp-credit-width);
+		height: var(--uwp-credit-size);
+		max-height: var(--uwp-credit-size);
+		object-fit: contain;
+		vertical-align: middle;
+
+		&--generated {
+			--uwp-credit-ratio: 1395 / 269;
+		}
+
+		&--modified {
+			--uwp-credit-ratio: 1331 / 269;
+		}
+	}
+
+	// WordPress hides every button in a picture that opens large, so this weighs more.
+	:root &__sign {
+		position: relative;
+		inset: auto;
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: var(--uwp-credit-size);
+		height: var(--uwp-credit-size);
+		padding: 0;
+		font: inherit;
+		border-radius: $round;
+		opacity: 1;
+		backdrop-filter: none;
+		cursor: pointer;
+		pointer-events: auto;
+
+		// Larger for the finger than for the eye.
+		&::after {
+			content: "";
+			position: absolute;
+			inset: -0.25rem;
+		}
+
+		// Without a gap, so the ring always has the dark sign beside it.
+		&:focus-visible {
+			@include ring(0);
+		}
+	}
+
+	&__text {
+		order: -1;
+		padding-inline: 0.5rem;
+		text-wrap: balance;
+		visibility: hidden;
+		opacity: 0;
+
+		@include transition(opacity);
+
+		@media (scripting: none) {
+			visibility: visible;
+			opacity: 1;
+		}
+	}
+
+	&.is-open &__text,
+	&--large &__text {
+		visibility: visible;
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	// At the foot of the large view, above the layer WordPress gives the picture there. The arrows stand in the corners below on a
+	// phone, and beside it on wider screens.
+	&--large {
+		inset-block-end: 5rem;
+		inset-inline: var(--uwp-credit-inset);
+		z-index: 2000002;
+		justify-content: center;
+		max-width: none;
+		margin: 0;
+		text-align: center;
+
+		@include from($tablet) {
+			inset-block-end: var(--uwp-credit-inset);
+			inset-inline: 5rem;
+		}
+	}
+}
+
+// The picture of a block of WordPress, as wide as the picture itself.
+:where(.uwp-credit-frame) {
+	position: relative;
+}

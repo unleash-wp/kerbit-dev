@@ -1,0 +1,6 @@
+.uwp-veil::after {
+  position: absolute;
+  inset: 0;
+  background: var(--uwp-veil, linear-gradient(transparent, var(--wp--preset--color--smoke, black)));
+  content: "";
+}

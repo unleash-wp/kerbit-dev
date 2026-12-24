@@ -1,0 +1,130 @@
+@media (width < 43.75rem) {
+  .wp-block-uwp-kerbit-menu--ground {
+    --uwp-section-edge: 0;
+  }
+}
+.wp-block-uwp-kerbit-menu--ground .wp-block-uwp-kerbit-menu__sheet {
+  padding: var(--wp--preset--spacing--50, 4rem) var(--wp--style--root--padding-left, 1.5rem);
+}
+.wp-block-uwp-kerbit-menu__text {
+  max-width: 36rem;
+}
+.wp-block-uwp-kerbit-menu__sheet {
+  display: grid;
+  gap: var(--wp--preset--spacing--40, 2rem);
+  justify-items: start;
+}
+.wp-block-uwp-kerbit-menu__courses {
+  width: 100%;
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-block-uwp-kerbit-menu__courses {
+    transition: opacity var(--wp--custom--motion--fast, 0.35s) var(--wp--custom--motion--ease-out, ease-out);
+  }
+}
+.wp-block-uwp-kerbit-menu__courses.is-loading {
+  opacity: 0.5;
+}
+.wp-block-uwp-kerbit-menu__courses.is-loading::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--wp--custom--line--width, 1px);
+  background-color: var(--wp--preset--color--accent, currentcolor);
+  transform-origin: 0 0;
+  content: "";
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wp-block-uwp-kerbit-menu__courses.is-loading::before {
+    animation: uwp-kerbit-menu-load calc(var(--wp--custom--motion--slow, 0.8s) * 1.25) var(--wp--custom--motion--ease-out, ease-out) infinite;
+  }
+}
+.wp-block-uwp-kerbit-menu__course {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wp--preset--spacing--40, 2rem);
+  padding-block: var(--wp--preset--spacing--50, 4rem);
+}
+.wp-block-uwp-kerbit-menu__course:last-child {
+  padding-block-end: 0;
+}
+@media (min-width: 43.75rem) {
+  .wp-block-uwp-kerbit-menu__course {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--wp--preset--spacing--60, 6rem);
+  }
+  .wp-block-uwp-kerbit-menu__course:has(.wp-block-uwp-kerbit-menu__picture) .wp-block-uwp-kerbit-menu__course-head {
+    display: contents;
+  }
+  .wp-block-uwp-kerbit-menu__course:has(.wp-block-uwp-kerbit-menu__picture) .wp-block-uwp-kerbit-menu__course-text {
+    grid-column: 2;
+    align-self: end;
+  }
+  .wp-block-uwp-kerbit-menu__course:has(.wp-block-uwp-kerbit-menu__picture) .wp-block-uwp-kerbit-menu__course-name {
+    grid-column: 1;
+  }
+  .wp-block-uwp-kerbit-menu__course:has(.wp-block-uwp-kerbit-menu__picture) .wp-block-uwp-kerbit-menu__dishes {
+    grid-column: 2;
+  }
+}
+.wp-block-uwp-kerbit-menu__course-head {
+  display: grid;
+  gap: var(--wp--preset--spacing--40, 2rem);
+  align-content: start;
+}
+@media (min-width: 43.75rem) {
+  .wp-block-uwp-kerbit-menu__course-head {
+    position: sticky;
+    inset-block-start: 7rem;
+    align-self: start;
+  }
+}
+@media (min-width: 43.75rem) {
+  .wp-block-uwp-kerbit-menu__picture {
+    --uwp-media-ratio: 3 / 4;
+    grid-column: 1;
+    align-self: start;
+  }
+}
+@media (min-width: 64rem) {
+  .wp-block-uwp-kerbit-menu__picture {
+    --uwp-media-ratio: auto;
+    --uwp-media-image: absolute;
+    align-self: stretch;
+    min-height: 18rem;
+  }
+}
+.wp-block-uwp-kerbit-menu__dishes {
+  display: grid;
+  gap: var(--wp--preset--spacing--30, 1rem);
+  align-content: start;
+}
+.wp-block-uwp-kerbit-menu__dish {
+  --uwp-line-color: color-mix(in srgb, var(--wp--custom--line--color, currentcolor) 60%, transparent);
+  padding-block-start: var(--wp--preset--spacing--30, 1rem);
+}
+.wp-block-uwp-kerbit-menu__dish:first-child {
+  --uwp-line-width: 0;
+  padding-block-start: 0;
+}
+.wp-block-uwp-kerbit-menu__note {
+  width: 100%;
+  padding-block-start: var(--wp--preset--spacing--40, 2rem);
+}
+.wp-block-uwp-kerbit-menu__courses:has(+ .wp-block-uwp-kerbit-menu__note) .wp-block-uwp-kerbit-menu__course:last-child {
+  padding-block-end: calc(var(--wp--preset--spacing--50, 4rem) - var(--wp--preset--spacing--40, 2rem));
+}
+.wp-block-uwp-kerbit-menu__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+.wp-block-uwp-kerbit-menu__filter [aria-current] {
+  color: var(--wp--preset--color--accent, currentcolor);
+}
+
+@keyframes uwp-kerbit-menu-load {
+  from {
+    transform: scaleX(0);
+  }
+}

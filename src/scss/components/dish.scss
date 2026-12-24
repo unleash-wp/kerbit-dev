@@ -1,0 +1,60 @@
+@use "../tools" as *;
+
+// A dish: name and price in one row, below it what it is. Menu, house dishes and the page of a dish show the same.
+.uwp-dish {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) fit-content(60%); // A very long price breaks before it takes the room of the name.
+	gap: 0.5rem 1rem;
+	align-items: baseline;
+
+	@include long-words;
+
+	> * {
+		grid-column: 1 / -1;
+	}
+
+	> .uwp-dish__name {
+		grid-area: var(--uwp-dish-row, 1) / 1;
+		padding-block-start: var(--uwp-dish-space, 0);
+	}
+
+	> .uwp-dish__prices {
+		display: grid;
+		gap: 0 1.5rem;
+		grid-area: var(--uwp-dish-row, 1) / var(--uwp-dish-prices, 2);
+		justify-items: var(--uwp-dish-side, end);
+		padding-block-start: var(--uwp-dish-space, 0);
+
+		// Very large type on a phone: the prices get a row of their own.
+		@include below(16rem) {
+			grid-area: auto / 1 / auto / -1;
+			justify-items: start;
+			padding-block-start: 0;
+		}
+
+		// Glass and bottle beside each other only where the name keeps its line.
+		@include from($desktop) {
+			grid-auto-flow: column;
+		}
+	}
+
+	&__price {
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__description {
+		max-width: 36rem;
+		text-wrap: balance;
+	}
+
+	&--sold-out {
+		.uwp-dish__name,
+		.uwp-dish__link,
+		.uwp-dish__price {
+			--uwp-title-color: #{$quiet};
+			--uwp-text-color: #{$quiet};
+
+			text-decoration: line-through $line-width;
+		}
+	}
+}

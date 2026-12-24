@@ -1,0 +1,17 @@
+@use "tools" as *;
+
+// How the questions themselves look is in src/scss/core/accordion.scss.
+.wp-block-uwp-kerbit-questions {
+	display: grid;
+	gap: 1.5rem;
+	align-items: start;
+
+	@include from($tablet) {
+		grid-template-columns: 5fr 7fr;
+
+		// Beside the heading, and in the same place without one.
+		&__list {
+			grid-column: 2;
+		}
+	}
+}

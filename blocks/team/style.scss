@@ -1,0 +1,105 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-team {
+	$root: &;
+
+	display: grid;
+	gap: $space-50;
+
+	&__head {
+		display: grid;
+		gap: 2.5rem;
+	}
+
+	&__text {
+		max-width: 28rem;
+	}
+
+	// Faces are in the upper part of a photo.
+	&__picture,
+	&__photo {
+		--uwp-media-y: 25%;
+	}
+
+	&__picture {
+		--uwp-media-ratio: 4 / 3;
+	}
+
+	&__people {
+		display: grid;
+		gap: 3rem;
+
+		// Everyone in one row, four people in two rows until there is room.
+		@include from($tablet) {
+			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-flow: column;
+			gap: 3rem 2rem;
+
+			&:has(> :nth-child(4)) {
+				grid-template-rows: auto auto;
+			}
+		}
+
+		@include from($desktop) {
+			column-gap: 4rem;
+
+			&:has(> :nth-child(4)) {
+				grid-template-rows: none;
+				column-gap: 2.5rem;
+			}
+		}
+	}
+
+	&__person {
+		display: grid;
+		gap: 0.25rem;
+		align-content: start;
+		max-width: 26rem;
+	}
+
+	&__photo {
+		margin-block-end: 1.25rem;
+	}
+
+	// On a phone the face stands beside its words, so the page stays short.
+	@include below($tablet) {
+		&__people {
+			gap: 2rem;
+		}
+
+		&__person:has(> #{$root}__photo) {
+			grid-template-rows: auto auto 1fr;
+			grid-template-columns: 2fr 3fr;
+			column-gap: 1.25rem;
+			max-width: none;
+
+			> :not(#{$root}__photo) {
+				grid-column: 2;
+			}
+		}
+
+		&__photo {
+			--uwp-credit-room: 0.25rem;
+
+			grid-row: 1 / -1;
+			align-self: start;
+			margin-block-end: 0;
+		}
+	}
+
+	&__line {
+		margin-block-start: 0.75rem;
+	}
+
+	@include from($tablet) {
+		&--picture &__head {
+			grid-template-columns: 7fr 5fr;
+			gap: clamp(3rem, 7vw, 7rem);
+			align-items: center;
+		}
+	}
+
+	@include from($desktop) {
+		gap: 7rem;
+	}
+}

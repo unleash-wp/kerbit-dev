@@ -1,0 +1,75 @@
+@use "../tools" as *;
+
+// Every button, ours and the one of WordPress. Kinds only set variables, shape and font come from theme.json under
+// settings.custom.button. WordPress writes its rules with :root, so does this file.
+$pace: $sweep $ease;
+
+:root :is(.uwp-button, .wp-block-button__link) {
+	display: inline-flex;
+	gap: 0.5rem;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--uwp-button-height, 3.5rem);
+	padding: var(--uwp-button-inset-block, var(--wp--custom--button--padding-block, 0.5rem)) var(--uwp-button-inset, var(--wp--custom--button--padding-inline, 2rem));
+	border: var(--uwp-button-line, $line-width) solid var(--uwp-button-edge, $accent);
+	border-radius: var(--wp--custom--button--radius, 0);
+	background: linear-gradient(var(--uwp-button-fill, $text) 0 0) var(--uwp-button-from, 0 100%) / var(--uwp-button-rest, 100% 0) no-repeat var(--uwp-button-ground, $accent);
+	color: var(--uwp-button-text, $page);
+	font-size: $small;
+	font-weight: var(--wp--custom--button--weight, 500);
+	line-height: $list-line;
+	text-align: center;
+	text-decoration: none;
+
+	@include motion {
+		transition: background-size $pace, border-color $pace, color $pace;
+	}
+
+	&:hover,
+	&:focus-visible {
+		border-color: $text;
+		background-position: var(--uwp-button-to, 0 100%);
+		background-size: var(--uwp-button-full, 100% 100%);
+		color: var(--uwp-button-fill-text, $page);
+	}
+}
+
+.uwp-button {
+	&--outline {
+		--uwp-button-ground: transparent;
+		--uwp-button-edge: currentcolor;
+		--uwp-button-text: currentcolor;
+	}
+
+	&--small {
+		--uwp-button-height: 2.5rem;
+		--uwp-button-inset: 1.5rem;
+		--uwp-button-inset-block: 0.25rem;
+	}
+
+	&__icon {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+
+		@include transition(translate);
+	}
+
+	&:is(:hover, :focus-visible) > &__icon {
+		translate: 0.25rem 0;
+	}
+}
+
+// The style Quiet of the button of WordPress: no box and no icon, but a line that leaves to the right.
+.is-style-quiet > .wp-block-button__link {
+	--uwp-button-inset: 0;
+	--uwp-button-line: 0;
+	--uwp-button-ground: transparent;
+	--uwp-button-fill: currentcolor;
+	--uwp-button-text: currentcolor;
+	--uwp-button-fill-text: currentcolor;
+	--uwp-button-from: 0 75%;
+	--uwp-button-rest: 100% #{$line-width};
+	--uwp-button-to: 100% 75%;
+	--uwp-button-full: 0 #{$line-width};
+}

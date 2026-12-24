@@ -1,0 +1,104 @@
+@use "../tools" as *;
+
+// The frame of a picture. The frame decides about place and format, the picture fills it. A tile that leads somewhere sets
+// --uwp-media-zoom under the mouse.
+.uwp-media {
+	position: var(--uwp-media-position, relative);
+	inset: var(--uwp-media-inset, auto);
+	z-index: var(--uwp-media-layer, auto);
+	overflow: clip;
+	aspect-ratio: var(--uwp-media-ratio, auto);
+	background-color: var(--uwp-media-ground, $surface);
+
+	&__image {
+		display: block;
+		position: var(--uwp-media-image, static);
+		inset: var(--uwp-media-image-inset, 0);
+		width: 100%;
+		height: var(--uwp-media-image-height, 100%);
+		object-fit: cover;
+		object-position: var(--uwp-media-focus, var(--uwp-media-x, 50%) var(--uwp-media-y, 50%));
+		filter: var(--uwp-media-filter, none);
+	}
+
+	// WordPress prints the featured image without a class of ours.
+	&.wp-block-post-featured-image img {
+		height: var(--uwp-media-image-height, auto);
+	}
+
+	&__image,
+	&.wp-block-post-featured-image img {
+		@media (prefers-reduced-motion: no-preference) {
+			scale: var(--uwp-media-zoom, none);
+			transition: scale $slow $ease-out;
+		}
+	}
+
+	&--wide {
+		--uwp-media-ratio: 3 / 2;
+	}
+
+	&--square {
+		--uwp-media-ratio: 1;
+	}
+
+	&--portrait {
+		--uwp-media-ratio: 4 / 5;
+	}
+
+	// Which part stays in view when the frame cuts the picture.
+	&--left {
+		--uwp-media-x: 25%;
+	}
+
+	&--right {
+		--uwp-media-x: 75%;
+	}
+
+	// Lies behind the words of its section.
+	&--fill {
+		--uwp-media-position: absolute;
+		--uwp-media-inset: 0;
+		--uwp-media-layer: -1;
+	}
+
+	// Comes closer very slowly, once.
+	&--approach > &__image {
+		@include motion {
+			animation: uwp-media-approach calc(#{$slow} * 20) $ease-out both;
+		}
+	}
+
+	// Taller than its frame, so no gap opens while the picture stays behind the page.
+	&--parallax {
+		--uwp-media-image: absolute;
+		--uwp-media-image-inset: -6% 0 auto;
+		--uwp-media-image-height: 112%;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			&--parallax > &__image {
+				animation: uwp-media-parallax linear both;
+				animation-timeline: var(--uwp-media-timeline, view());
+				animation-range: var(--uwp-media-range, normal);
+			}
+		}
+	}
+}
+
+@keyframes uwp-media-approach {
+	to {
+		transform: scale(1.1);
+	}
+}
+
+@keyframes uwp-media-parallax {
+	from {
+		translate: 0 var(--uwp-media-start, -4%);
+	}
+
+	to {
+		translate: 0 var(--uwp-media-end, 4%);
+	}
+}

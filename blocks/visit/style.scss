@@ -1,0 +1,33 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-visit {
+	--uwp-section-space: #{$space-50};
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: $space-50;
+
+	&__place {
+		display: grid;
+		gap: $space-40;
+		align-content: start;
+		justify-items: start;
+	}
+
+	&__text {
+		max-width: 28rem;
+	}
+
+	@include from($tablet) {
+		--uwp-section-space: #{$space-60};
+
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: $space-60;
+
+		&__picture {
+			--uwp-media-ratio: auto;
+
+			grid-row: span 2;
+		}
+	}
+}

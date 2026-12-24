@@ -1,0 +1,211 @@
+@use "tools" as *;
+
+// How the icons move after they have drawn themselves.
+$swing: calc(#{$slow} * 1.75) $ease calc(#{$slow} * 2.5) var(--uwp-kerbit-times);
+
+.wp-block-uwp-kerbit-features {
+	$root: &;
+
+	display: grid;
+	gap: $space-50;
+
+	&__picture {
+		height: 24rem;
+	}
+
+	&__body {
+		gap: 3.5rem;
+	}
+
+	&__list {
+		display: grid;
+		width: 100%;
+	}
+
+	&__entry {
+		position: relative;
+		display: grid;
+		grid-template-columns: 3.5rem 1fr;
+		gap: 2rem;
+		align-items: center;
+		padding-block: 1.75rem;
+
+		// A fine line between two entries.
+		& + &::before {
+			position: absolute;
+			inset: 0 0 auto;
+			height: $line-width;
+			background: $accent;
+			opacity: 0.35;
+			transform-origin: 0 50%;
+			content: "";
+		}
+
+		@media screen and (prefers-reduced-motion: no-preference) {
+			// The shared fade sets the attribute, see assets/reveal. The icon then draws itself, one entry after the other.
+			&[data-reveal] {
+				&::before {
+					transition: transform $slow $ease-out;
+				}
+
+				path {
+					stroke-dasharray: 1;
+					transition: stroke-dashoffset var(--wp--custom--motion--draw, 1.6s) $ease calc((1 + var(--uwp-reveal-step, 0)) * #{$slow} / 5);
+				}
+			}
+
+			&[data-reveal="waiting"] {
+				&::before {
+					transform: scaleX(0);
+				}
+
+				path {
+					stroke-dashoffset: 1;
+				}
+			}
+
+			// The icon moves the way the thing itself would: three times after it has drawn itself, and as long as the mouse is on it.
+			--uwp-kerbit-times: 3;
+
+			&:hover {
+				--uwp-kerbit-times: infinite;
+			}
+
+			&--oak-fire,
+			&--candle {
+				&:is([data-reveal]:not([data-reveal="waiting"]), :hover) path:last-of-type {
+					animation: uwp-kerbit-features-flame $swing;
+				}
+			}
+
+			&--wine-glass:is([data-reveal]:not([data-reveal="waiting"]), :hover) path:last-of-type {
+				animation: uwp-kerbit-features-wave $swing;
+			}
+
+			&--cloche:is([data-reveal]:not([data-reveal="waiting"]), :hover) path:last-of-type {
+				animation: uwp-kerbit-features-lift $swing;
+			}
+
+			&--fish:is([data-reveal]:not([data-reveal="waiting"]), :hover) svg {
+				animation: uwp-kerbit-features-swim $swing;
+			}
+
+			&--cutlery:is([data-reveal]:not([data-reveal="waiting"]), :hover) path {
+				animation: uwp-kerbit-features-lean $swing;
+
+				&:last-of-type {
+					animation-direction: reverse;
+				}
+			}
+		}
+	}
+
+	&__icon {
+		grid-column: 1;
+
+		svg {
+			display: block;
+			width: 3.5rem;
+			height: 3.5rem;
+			overflow: visible;
+			stroke-width: 1.25;
+		}
+
+		path {
+			transform-box: fill-box;
+			transform-origin: 50% 100%;
+		}
+	}
+
+	&__words {
+		display: grid;
+		grid-column: 2;
+		gap: 0.75rem;
+	}
+
+	&__line {
+		max-width: 28rem;
+	}
+
+	@include from($tablet) {
+		align-items: center;
+		column-gap: $space-60;
+
+		&--picture {
+			grid-template-columns: 5fr 6fr;
+		}
+
+		// As high as the words, so both begin and end on one line.
+		&__picture {
+			--uwp-media-image: absolute;
+
+			align-self: stretch;
+			height: auto;
+
+			@include from($desktop) {
+				min-height: 40rem;
+			}
+		}
+
+		// The photo runs to the left edge of the window. The words end on the column of the page.
+		&--edge {
+			--uwp-section-start: 0;
+
+			grid-template-columns: 46vw 1fr;
+
+			@include from($desktop) {
+				grid-template-columns: 52vw 1fr;
+			}
+		}
+	}
+
+	// Beside a long list the photo would become a strip. It keeps its shape and begins with the heading.
+	@media (min-width: #{$tablet}) and (width < 80rem) {
+		&--picture:not(#{$root}--edge) #{$root}__picture {
+			--uwp-media-ratio: 3 / 4;
+
+			// It goes along while the list beside it passes by.
+			position: sticky;
+			inset-block-start: calc(6rem + var(--uwp-kerbit-top, 0rem));
+			align-self: start;
+			min-height: 0;
+		}
+	}
+
+	@include below($tablet) {
+		&--edge &__picture {
+			margin-inline: calc(-1 * #{$gutter});
+		}
+	}
+}
+
+@keyframes uwp-kerbit-features-flame {
+	50% {
+		transform: scale(0.9, 1.15) skewX(-5deg);
+	}
+}
+
+@keyframes uwp-kerbit-features-swim {
+	50% {
+		translate: -0.25rem 0;
+		rotate: -4deg;
+	}
+}
+
+@keyframes uwp-kerbit-features-wave {
+	50% {
+		transform: scaleY(-1);
+	}
+}
+
+@keyframes uwp-kerbit-features-lift {
+	50% {
+		translate: 0 -0.25rem;
+	}
+}
+
+@keyframes uwp-kerbit-features-lean {
+	50% {
+		rotate: 4deg;
+	}
+}

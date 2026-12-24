@@ -1,0 +1,1 @@
+.uwp-words{display:grid;gap:2.5rem;justify-items:start}.uwp-words__copy{display:grid;gap:var(--wp--preset--spacing--40, 2rem);justify-items:start}.uwp-words__copy>:not(h1,h2){max-width:30rem;text-wrap:balance}.uwp-words__together{display:inline-block}

@@ -1,0 +1,51 @@
+@use "../tools" as *;
+
+// A round button or link with one icon. It fills with the accent color.
+.uwp-round {
+	display: grid;
+	place-items: center;
+	width: var(--uwp-round-size, 3.5rem);
+	height: var(--uwp-round-size, 3.5rem);
+	padding: 0;
+	border: var(--uwp-round-line, $line-width) solid var(--uwp-round-edge, color-mix(in srgb, currentcolor 45%, transparent));
+	border-radius: $round;
+	background-color: var(--uwp-round-ground, transparent);
+	color: var(--uwp-round-text, inherit);
+	cursor: pointer;
+
+	@include motion {
+		transition: $fast $ease;
+		transition-property: background-color, border-color, color, opacity, translate;
+	}
+
+	&__icon {
+		width: var(--uwp-round-icon, 1.5rem);
+		height: var(--uwp-round-icon, 1.5rem);
+	}
+
+	&:is(:hover, :focus-visible):not([aria-disabled="true"], .uwp-round--plain) {
+		--uwp-round-edge: #{$accent};
+		--uwp-round-ground: #{$accent};
+		--uwp-round-text: #{$page};
+	}
+
+	// At the end of a row it only gets paler. It keeps its place and the focus.
+	&[aria-disabled="true"] {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	// Only the icon, the room around it is there to be hit.
+	&--plain {
+		--uwp-round-size: 3rem;
+		--uwp-round-icon: 2rem;
+		--uwp-round-line: 0;
+		--uwp-round-text: #{$accent};
+
+		&:is(:hover, :focus-visible) {
+			--uwp-round-text: #{$text};
+
+			translate: 0 -0.25rem;
+		}
+	}
+}

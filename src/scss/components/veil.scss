@@ -1,0 +1,9 @@
+@use "../tools" as *;
+
+// A veil over a photo, where words stand on it. The block says from which side it comes.
+.uwp-veil::after {
+	@include fill;
+
+	background: var(--uwp-veil, linear-gradient(transparent, $smoke));
+	content: "";
+}

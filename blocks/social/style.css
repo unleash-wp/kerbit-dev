@@ -1,0 +1,9 @@
+.wp-block-uwp-kerbit-social__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+}
+.wp-block-uwp-kerbit-social__icon {
+  margin-inline: -0.5rem 0.5rem;
+}

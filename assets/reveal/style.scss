@@ -1,0 +1,29 @@
+@use "tools" as *;
+
+// Only the screen waits. A printed page and a browser without scripts show everything.
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	.uwp-reveal {
+		// Hidden before the script runs, so nothing appears, goes and comes again. If the script never comes, it shows by itself.
+		// The large view of WordPress takes over the class of a picture, there it must be seen at once.
+		&:not([data-reveal], .wp-lightbox-overlay *) {
+			opacity: 0;
+			animation: uwp-reveal-anyway $slow calc(#{$slow} * 3.75) forwards;
+		}
+
+		&[data-reveal="waiting"] {
+			opacity: 0;
+			translate: var(--uwp-reveal-way, 0 1.5rem);
+		}
+
+		&[data-reveal="shown"] {
+			transition: $slow $ease-out calc(var(--uwp-reveal-step, 0) * #{$slow} / 10);
+			transition-property: opacity, translate;
+		}
+	}
+}
+
+@keyframes uwp-reveal-anyway {
+	to {
+		opacity: 1;
+	}
+}

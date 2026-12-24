@@ -1,0 +1,34 @@
+@use "../tools" as *;
+
+// A link with a line below it, which leaves to the right under the mouse.
+.uwp-link {
+	display: var(--uwp-link-display, inline-block);
+	padding-block: var(--uwp-link-space, 0 0.25rem);
+
+	@include link-line;
+
+	&:hover,
+	&:focus-visible {
+		--uwp-link-from: 100%;
+		--uwp-link-line: 0%;
+	}
+
+	// One of several, or the name of a tile: plain words, and the line comes with the mouse.
+	&--quiet {
+		@include quiet-link;
+
+		&:hover,
+		&:focus-visible {
+			--uwp-link-from: 0;
+		}
+	}
+
+	// As high as a finger needs.
+	&--tall {
+		--uwp-link-display: inline-grid;
+		--uwp-link-space: 0;
+
+		align-items: center;
+		min-height: 3rem;
+	}
+}

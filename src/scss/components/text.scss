@@ -1,0 +1,62 @@
+@use "../tools" as *;
+
+// Words that are no heading. A kind only sets variables, several can stand together. Without one the words look like those around them.
+:root .uwp-text {
+	color: var(--uwp-text-color, inherit);
+	font-family: var(--uwp-text-font, inherit);
+	font-size: var(--uwp-text-size, inherit);
+	font-weight: var(--uwp-text-weight, inherit);
+	line-height: var(--uwp-text-line, inherit);
+	letter-spacing: var(--uwp-text-tracking, inherit);
+	text-wrap: var(--uwp-text-wrap, pretty);
+}
+
+// One class each, so a block can set the same variables. The names are the same in all blocks of ours.
+.uwp-text {
+	&--lead,
+	&--large {
+		--uwp-text-size: var(--wp--preset--font-size--name, 1.5rem);
+		--uwp-text-line: var(--wp--custom--text--lead, 1.4);
+	}
+
+	&--medium {
+		--uwp-text-size: var(--wp--preset--font-size--medium, 1.25rem);
+	}
+
+	&--small {
+		--uwp-text-size: #{$small};
+	}
+
+	&--tiny {
+		--uwp-text-size: var(--wp--custom--text--tiny, 0.75rem);
+	}
+
+	&--strong {
+		--uwp-text-weight: var(--wp--custom--text--strong, 500);
+	}
+
+	&--quiet {
+		--uwp-text-color: #{$quiet};
+	}
+
+	&--accent {
+		--uwp-text-color: #{$accent};
+	}
+
+	// Paragraphs inside break the way the text around them does.
+	:where(p) {
+		text-wrap: inherit;
+	}
+
+	// A few lines of equal length, for an introduction or a short line.
+	&--lead,
+	&--balance {
+		--uwp-text-wrap: balance;
+	}
+
+	// The font of the text, inside something that has the one of the headings.
+	&--body {
+		--uwp-text-font: var(--wp--preset--font-family--body, inherit);
+		--uwp-text-tracking: normal;
+	}
+}

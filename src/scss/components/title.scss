@@ -1,0 +1,46 @@
+@use "../tools" as *;
+
+// Every heading. The kinds only set variables, the values are in theme.json under settings.custom.title.
+:root .uwp-title {
+	color: var(--uwp-title-color, inherit);
+	font-family: var(--uwp-title-font, var(--wp--custom--title--font, inherit));
+	font-size: var(--uwp-title-size, 1.5rem);
+	font-weight: var(--uwp-title-weight, var(--wp--custom--title--weight, 500));
+	letter-spacing: var(--uwp-title-tracking, var(--wp--custom--title--tracking, normal));
+	line-height: var(--uwp-title-line, 1.25);
+	text-wrap: balance;
+
+	@include long-words;
+}
+
+.uwp-title {
+	&--display {
+		--uwp-title-size: var(--wp--custom--title--display--size, 3.5rem);
+		--uwp-title-line: var(--wp--custom--title--display--line, 1.1);
+		--uwp-title-weight: var(--wp--custom--title--display--weight, var(--wp--custom--title--weight, 500));
+	}
+
+	&--section {
+		--uwp-title-size: var(--wp--custom--title--section--size, 2.5rem);
+		--uwp-title-line: var(--wp--custom--title--section--line, 1.1);
+		--uwp-title-weight: var(--wp--custom--title--section--weight, var(--wp--custom--title--weight, 500));
+	}
+
+	&--part {
+		--uwp-title-size: var(--wp--custom--title--part--size, 2rem);
+		--uwp-title-line: var(--wp--custom--title--part--line, 1.2);
+		--uwp-title-weight: var(--wp--custom--title--part--weight, var(--wp--custom--title--weight, 500));
+	}
+
+	&--card {
+		--uwp-title-size: var(--wp--custom--title--card--size, 1.5rem);
+		--uwp-title-line: var(--wp--custom--title--card--line, 1.25);
+		--uwp-title-weight: var(--wp--custom--title--card--weight, var(--wp--custom--title--weight, 500));
+	}
+
+	&--small {
+		--uwp-title-size: var(--wp--custom--title--small--size, 1.25rem);
+		--uwp-title-line: var(--wp--custom--title--small--line, 1.25);
+		--uwp-title-weight: var(--wp--custom--title--small--weight, var(--wp--custom--title--weight, 500));
+	}
+}

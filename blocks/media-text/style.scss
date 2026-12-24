@@ -1,0 +1,98 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-media-text {
+	display: grid;
+	gap: $space-50;
+
+	&__pictures {
+		position: relative;
+	}
+
+	&__picture {
+		--uwp-media-ratio: 1;
+
+		&--second {
+			--uwp-media-position: absolute;
+			--uwp-media-inset: auto 0 0 auto;
+			--uwp-media-ratio: 3 / 4;
+
+			width: 40%;
+			outline: 0.5rem solid $page;
+		}
+	}
+
+	&__pictures:has(&__picture--second) {
+		padding-block-end: 3rem;
+		padding-inline-end: 15%;
+	}
+
+	&__text {
+		display: grid;
+		gap: $space-30;
+	}
+
+	@include from($tablet) {
+		grid-template-columns: 1fr 1fr;
+		gap: $space-60;
+		align-items: center;
+
+		&--picture-right {
+			.wp-block-uwp-kerbit-media-text__pictures {
+				order: 1;
+			}
+		}
+
+		&__picture {
+			--uwp-media-ratio: auto;
+
+			height: 29rem;
+		}
+
+		&__picture--second {
+			--uwp-media-ratio: 3 / 4;
+
+			width: 35%;
+			height: auto;
+		}
+
+		// Without a picture the heading takes its place.
+		&--words &__body,
+		&--words &__body > :first-child {
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+		}
+
+		&--words &__body > :not(:first-child) {
+			grid-column: 2;
+		}
+	}
+
+	&--bleed {
+		--uwp-ground: #{$surface};
+		--uwp-section-space: 0;
+		--uwp-section-edge: 0;
+
+		gap: 0;
+
+		.wp-block-uwp-kerbit-media-text__body {
+			padding: $space-50 $gutter;
+		}
+
+		.wp-block-uwp-kerbit-media-text__picture {
+			--uwp-media-ratio: 3 / 2;
+
+			height: 100%;
+		}
+
+		@include from($desktop) {
+			grid-template-columns: 1fr 1fr;
+			align-items: stretch;
+			min-height: 40rem;
+
+			.wp-block-uwp-kerbit-media-text__body {
+				align-self: center;
+				padding: $space-60 $space-60;
+			}
+		}
+	}
+}

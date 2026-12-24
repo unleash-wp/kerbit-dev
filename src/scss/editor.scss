@@ -1,0 +1,39 @@
+// In the editor a second element with the class of the block surrounds it. Only the inner one gets the layout.
+.block-editor-block-list__block.unleashwp-fields-block.wp-block[data-type^="uwp-kerbit/"] {
+	display: block;
+	min-height: 0;
+	margin-block: 0;
+	padding: 0;
+	overflow: visible;
+	background: none;
+
+	// The same room around a full section as on the website, or its content would stand further inside.
+	.unleashwp-fields-preview:has(> .alignfull) {
+		padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+
+		> .alignfull {
+			margin-inline: calc(-1 * var(--wp--style--root--padding-left)) calc(-1 * var(--wp--style--root--padding-right));
+		}
+	}
+
+	// Easy Fields gives every block with a window half a rem at the sides. A full section keeps its own.
+	&.unleashwp-fields-panel .unleashwp-fields-preview > .alignfull {
+		padding-inline: max(var(--wp--style--root--padding-left), 50% + var(--wp--style--root--padding-left) - var(--wp--style--global--wide-size) / 2);
+
+		&.wp-block-uwp-kerbit-media-text--bleed {
+			padding-inline: 0;
+		}
+
+		&.wp-block-uwp-kerbit-features--edge {
+			padding-inline-start: 0;
+		}
+	}
+}
+
+.uwp-kerbit-hint {
+	margin: 0;
+	padding: 0.5rem 1rem;
+	border: 1px dashed currentcolor;
+	font-size: var(--wp--preset--font-size--small, 1rem);
+	opacity: 0.75;
+}

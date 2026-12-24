@@ -1,0 +1,29 @@
+.uwp-ground {
+  background-color: var(--uwp-ground, transparent);
+  color: var(--uwp-ground-text, inherit);
+}
+.uwp-ground--soft {
+  --wp--preset--color--base: var(--wp--preset--color--paper, canvas);
+  --wp--preset--color--surface: var(--wp--preset--color--paper, canvas);
+  --wp--preset--color--contrast: var(--wp--preset--color--ink, canvastext);
+  --wp--preset--color--muted: var(--wp--preset--color--ink-muted, canvastext);
+  --wp--custom--text--quiet: var(--wp--preset--color--muted);
+  --wp--preset--color--accent: var(--wp--preset--color--ink-accent, canvastext);
+  --wp--preset--color--line: color-mix(in srgb, var(--wp--preset--color--ink, canvastext) 20%, transparent);
+  --wp--custom--line--color: var(--wp--preset--color--line);
+  background-color: var(--wp--preset--color--paper, canvas);
+  color: var(--wp--preset--color--ink, canvastext);
+}
+.uwp-ground--dark {
+  --wp--preset--color--base: var(--wp--preset--color--smoke, black);
+  --wp--preset--color--contrast: var(--wp--preset--color--glow, white);
+  --wp--preset--color--muted: var(--wp--preset--color--glow, white);
+  --wp--custom--text--quiet: var(--wp--preset--color--muted);
+  --wp--preset--color--accent: var(--wp--preset--color--ember, currentcolor);
+  background-color: var(--wp--preset--color--smoke, black);
+  color: var(--wp--preset--color--glow, white);
+}
+.uwp-ground--accent {
+  --uwp-ground: var(--wp--preset--color--accent, currentcolor);
+  --uwp-ground-text: var(--wp--preset--color--base, canvas);
+}

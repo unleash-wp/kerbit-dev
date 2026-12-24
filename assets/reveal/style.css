@@ -1,0 +1,19 @@
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .uwp-reveal:not([data-reveal], .wp-lightbox-overlay *) {
+    opacity: 0;
+    animation: uwp-reveal-anyway var(--wp--custom--motion--slow, 0.8s) calc(var(--wp--custom--motion--slow, 0.8s) * 3.75) forwards;
+  }
+  .uwp-reveal[data-reveal=waiting] {
+    opacity: 0;
+    translate: var(--uwp-reveal-way, 0 1.5rem);
+  }
+  .uwp-reveal[data-reveal=shown] {
+    transition: var(--wp--custom--motion--slow, 0.8s) var(--wp--custom--motion--ease-out, ease-out) calc(var(--uwp-reveal-step, 0) * var(--wp--custom--motion--slow, 0.8s) / 10);
+    transition-property: opacity, translate;
+  }
+}
+@keyframes uwp-reveal-anyway {
+  to {
+    opacity: 1;
+  }
+}

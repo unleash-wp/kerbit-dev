@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<ruleset name="Kerbit">
+	<file>.</file>
+	<arg name="extensions" value="php"/>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+	<exclude-pattern>/assets/versions.php</exclude-pattern>
+	<config name="minimum_wp_version" value="7.2"/>
+	<rule ref="WordPress-Extra">
+		<!-- Short lists on one line are easier to read. -->
+		<exclude name="WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound"/>
+	</rule>
+	<rule ref="WordPress.Files.FileName">
+		<!-- WordPress looks for this name beside view.js and editor.js. -->
+		<exclude-pattern>*/view.asset.php</exclude-pattern>
+		<exclude-pattern>*/editor.asset.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array"><element value="kerbit-dev"/></property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array"><element value="uwp_kerbit"/></property>
+		</properties>
+		<!-- These files are included inside a function, so their variables are local. -->
+		<exclude-pattern>/blocks/*/render.php</exclude-pattern>
+	</rule>
+	<!-- The helpers escape and return markup. tests/render.php proves it for every text field. -->
+	<rule ref="WordPress.Security.EscapeOutput">
+		<properties>
+			<property name="customEscapingFunctions" type="array">
+				<element value="uwp_kerbit_action"/>
+				<element value="uwp_kerbit_address_html"/>
+				<element value="uwp_kerbit_icon"/>
+				<element value="uwp_kerbit_button"/>
+				<element value="uwp_kerbit_box"/>
+				<element value="uwp_kerbit_media"/>
+				<element value="uwp_kerbit_mark_reveal"/>
+				<element value="uwp_kerbit_diet_filter"/>
+				<element value="uwp_kerbit_dish_details"/>
+				<element value="uwp_kerbit_dish_name"/>
+				<element value="uwp_kerbit_dish_prices_html"/>
+				<element value="uwp_kerbit_element"/>
+				<element value="uwp_kerbit_hint"/>
+				<element value="uwp_kerbit_link_list"/>
+				<element value="uwp_kerbit_nested_block"/>
+				<element value="uwp_kerbit_picture"/>
+				<element value="uwp_kerbit_services_html"/>
+				<element value="uwp_kerbit_words"/>
+				<element value="get_block_wrapper_attributes"/>
+				<element value="get_comment_delimited_block_content"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

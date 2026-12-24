@@ -1,0 +1,18 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-credit {
+	// As much above the words as below, so they stand on the line of the menu beside them.
+	--uwp-link-space: 0.25rem;
+
+	// A narrow line breaks between the two sentences.
+	&__sentence {
+		display: inline-block;
+	}
+
+	// The logo stands on the line of the text and has its size.
+	&__logo {
+		width: auto;
+		height: 1.25rem;
+		vertical-align: -0.25rem;
+	}
+}

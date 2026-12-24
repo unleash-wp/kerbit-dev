@@ -1,0 +1,15 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-social {
+	&__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		align-items: center;
+	}
+
+	// The icon stands in line with the text above.
+	&__icon {
+		margin-inline: -0.5rem 0.5rem;
+	}
+}

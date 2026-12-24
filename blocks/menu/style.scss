@@ -1,0 +1,159 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-menu {
+	&--ground {
+		@include below($tablet) {
+			--uwp-section-edge: 0;
+		}
+
+		.wp-block-uwp-kerbit-menu__sheet {
+			padding: $space-50 $gutter;
+		}
+	}
+
+	&__text {
+		max-width: 36rem;
+	}
+
+	&__sheet {
+		display: grid;
+		gap: $space-40;
+		justify-items: start;
+	}
+
+	&__courses {
+		width: 100%;
+		position: relative;
+
+		@include transition(opacity);
+
+		&.is-loading {
+			opacity: 0.5;
+		}
+
+		// The line above the dishes runs while they load. It takes no space.
+		&.is-loading::before {
+			position: absolute;
+			inset: 0 0 auto;
+			height: $line-width;
+			background-color: $accent;
+			transform-origin: 0 0;
+			content: "";
+
+			@include motion {
+				animation: uwp-kerbit-menu-load calc(#{$slow} * 1.25) $ease-out infinite;
+			}
+		}
+	}
+
+	&__course {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: $space-40;
+		padding-block: $space-50;
+
+		&:last-child {
+			padding-block-end: 0;
+		}
+
+		@include from($tablet) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: $space-60;
+
+			// With a photo the name and the words stand in a row above. The photo is as high as the list, so both end on one line.
+			&:has(.wp-block-uwp-kerbit-menu__picture) {
+				.wp-block-uwp-kerbit-menu__course-head {
+					display: contents;
+				}
+
+				.wp-block-uwp-kerbit-menu__course-text {
+					grid-column: 2;
+					align-self: end;
+				}
+
+				.wp-block-uwp-kerbit-menu__course-name {
+					grid-column: 1;
+				}
+
+				.wp-block-uwp-kerbit-menu__dishes {
+					grid-column: 2;
+				}
+			}
+		}
+	}
+
+	&__course-head {
+		display: grid;
+		gap: $space-40;
+		align-content: start;
+
+		@include from($tablet) {
+			position: sticky;
+			inset-block-start: 7rem;
+			align-self: start;
+		}
+	}
+
+	&__picture {
+		@include from($tablet) {
+			--uwp-media-ratio: 3 / 4;
+
+			grid-column: 1;
+			align-self: start;
+		}
+
+		// The list decides about the height, not the file.
+		@include from($desktop) {
+			--uwp-media-ratio: auto;
+			--uwp-media-image: absolute;
+
+			align-self: stretch;
+			min-height: 18rem;
+		}
+	}
+
+	&__dishes {
+		display: grid;
+		gap: $space-30;
+		align-content: start;
+	}
+
+	// The line is quieter than the one between two courses.
+	&__dish {
+		--uwp-line-color: color-mix(in srgb, #{$line-color} 60%, transparent);
+
+		padding-block-start: $space-30;
+
+		&:first-child {
+			--uwp-line-width: 0;
+
+			padding-block-start: 0;
+		}
+	}
+
+	&__note {
+		width: 100%;
+		padding-block-start: $space-40;
+	}
+
+	// The last line keeps the distance of the others.
+	&__courses:has(+ .wp-block-uwp-kerbit-menu__note) .wp-block-uwp-kerbit-menu__course:last-child {
+		padding-block-end: calc(#{$space-50} - #{$space-40});
+	}
+
+	&__filter {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 2rem;
+
+		[aria-current] {
+			color: $accent;
+		}
+	}
+}
+
+@keyframes uwp-kerbit-menu-load {
+	from {
+		transform: scaleX(0);
+	}
+}

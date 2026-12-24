@@ -1,0 +1,101 @@
+@use "../tools" as *;
+
+// The accordion of WordPress in the look of the theme: fine lines, our chevron, and it opens and closes softly.
+$time: $base $ease;
+
+.wp-block-accordion {
+	border-block-end: $line-width solid $line-color;
+}
+
+.wp-block-accordion-item {
+	display: grid;
+	grid-template-rows: auto 0fr;
+	align-content: start; // Else the row of the question takes free space while the panel moves.
+	border-block-start: $line-width solid $line-color;
+
+	@include motion {
+		transition: grid-template-rows $time;
+	}
+
+	&.is-open {
+		grid-template-rows: auto 1fr;
+	}
+}
+
+.wp-block-accordion-heading {
+	margin: 0;
+
+	&__toggle {
+		gap: 1rem;
+		// Wider than the lines, so the frame of the keyboard leaves the words room.
+		width: calc(100% + 1.5rem);
+		margin-inline: -0.75rem;
+		padding: 1.5rem 0.75rem;
+
+		@include motion {
+			transition: color $time;
+		}
+
+		&:hover,
+		.is-open > .wp-block-accordion-heading > & {
+			color: var(--wp--preset--color--accent);
+		}
+
+		&:focus-visible {
+			outline-width: 2px;
+			outline-offset: -0.25rem;
+		}
+
+		&:hover .wp-block-accordion-heading__toggle-title {
+			text-decoration: none;
+		}
+	}
+
+	&__toggle-icon {
+		flex: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-inline-end: -0.25rem;
+		background-color: currentcolor;
+		font-size: 0;
+		mask: url(../../icons/chevron-down.svg) center / contain no-repeat;
+
+		.is-open > .wp-block-accordion-heading > .wp-block-accordion-heading__toggle > & {
+			transform: rotate(180deg);
+		}
+	}
+
+	.wp-block-accordion-item > & > &__toggle > &__toggle-icon {
+		@include motion {
+			transition: transform $time;
+		}
+	}
+}
+
+// WordPress keeps a closed panel findable. It stays drawn until the row has closed, stands still and fades.
+.wp-block-accordion-panel {
+	min-height: 0;
+	margin-block: 0;
+	overflow: clip;
+	opacity: 0;
+
+	.is-open > & {
+		opacity: 1;
+	}
+
+	@include motion {
+		transition:
+			opacity $fast $ease,
+			content-visibility $time allow-discrete;
+	}
+
+	> :last-child {
+		padding-block-end: 1.75rem;
+	}
+
+	> p {
+		max-width: 42rem;
+		color: var(--wp--preset--color--muted);
+		text-wrap: pretty;
+	}
+}

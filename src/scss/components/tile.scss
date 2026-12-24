@@ -1,0 +1,41 @@
+@use "../tools" as *;
+
+// A tile with one link that covers all of it. Under the mouse a picture inside grows, the name gets its line and the chevron moves on.
+.uwp-tile {
+	position: var(--uwp-tile-position, relative);
+
+	&__link {
+		@include tile-link(var(--uwp-tile-ring, 0.25rem));
+
+		&::after {
+			display: var(--uwp-tile-cover, block);
+		}
+	}
+
+	&__name,
+	&__chevron {
+		@include transition(translate);
+	}
+
+	&__chevron {
+		flex: none;
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
+	&:has(.uwp-tile__link):is(:hover, :focus-within) {
+		--uwp-media-zoom: 1.06;
+
+		.uwp-tile__link {
+			--uwp-link-line: 100%;
+		}
+
+		.uwp-tile__name {
+			translate: var(--uwp-tile-step, 0) 0;
+		}
+
+		.uwp-tile__chevron {
+			translate: 0.5rem 0;
+		}
+	}
+}

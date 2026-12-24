@@ -1,0 +1,70 @@
+{
+	"version": 1,
+	"slug": "uwp-kerbit",
+	"label": "Kerbit",
+	"icons": {
+		"bread": {
+			"label": "Bread"
+		},
+		"candle": {
+			"label": "Candle"
+		},
+		"chevron-down": {
+			"label": "Chevron down"
+		},
+		"chevron-left": {
+			"label": "Chevron left"
+		},
+		"chevron-right": {
+			"label": "Chevron right"
+		},
+		"cloche": {
+			"label": "Cloche"
+		},
+		"clock": {
+			"label": "Clock"
+		},
+		"coffee": {
+			"label": "Coffee"
+		},
+		"cutlery": {
+			"label": "Cutlery"
+		},
+		"facebook": {
+			"label": "Facebook"
+		},
+		"fish": {
+			"label": "Fish"
+		},
+		"herbs": {
+			"label": "Herbs"
+		},
+		"instagram": {
+			"label": "Instagram"
+		},
+		"lemon": {
+			"label": "Lemon"
+		},
+		"linkedin": {
+			"label": "LinkedIn"
+		},
+		"oak-fire": {
+			"label": "Oak fire"
+		},
+		"oak-leaf": {
+			"label": "Oak leaf"
+		},
+		"pot": {
+			"label": "Pot"
+		},
+		"tiktok": {
+			"label": "TikTok"
+		},
+		"wine-glass": {
+			"label": "Wine glass"
+		},
+		"youtube": {
+			"label": "YouTube"
+		}
+	}
+}

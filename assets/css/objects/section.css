@@ -1,0 +1,5 @@
+.uwp-section {
+  margin-block: 0;
+  padding-block: var(--uwp-section-top, var(--uwp-section-space, var(--wp--preset--spacing--60, 6rem))) var(--uwp-section-foot, var(--uwp-section-space, var(--wp--preset--spacing--60, 6rem)));
+  padding-inline: var(--uwp-section-start, var(--uwp-section-edge, max(var(--wp--style--root--padding-left, 1.5rem), 50% + var(--wp--style--root--padding-left, 1.5rem) - var(--wp--style--global--wide-size, 84rem) / 2))) var(--uwp-section-edge, max(var(--wp--style--root--padding-left, 1.5rem), 50% + var(--wp--style--root--padding-left, 1.5rem) - var(--wp--style--global--wide-size, 84rem) / 2));
+}

@@ -1,0 +1,31 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-status {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	white-space: nowrap;
+
+	&::before {
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
+		border: $line-width solid $accent;
+		border-radius: $round;
+		content: "";
+	}
+
+	&.is-open::before {
+		background-color: $accent;
+
+		@include motion {
+			animation: uwp-kerbit-status-glow calc(#{$slow} * 2.5) $ease infinite alternate;
+		}
+	}
+}
+
+@keyframes uwp-kerbit-status-glow {
+	to {
+		box-shadow: 0 0 0.75rem 0.25rem $accent;
+	}
+}

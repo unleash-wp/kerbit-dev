@@ -1,0 +1,13 @@
+@use "tools" as *;
+
+.wp-block-uwp-kerbit-contact {
+	display: grid;
+	gap: $space-30;
+	font-style: normal;
+
+	&__links {
+		display: grid;
+		gap: 0.5rem;
+		justify-items: start;
+	}
+}

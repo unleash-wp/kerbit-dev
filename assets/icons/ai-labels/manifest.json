@@ -1,0 +1,25 @@
+{
+	"version": 1,
+	"slug": "ai-labels",
+	"label": "AI labels",
+	"icons": {
+		"ai": {
+			"label": "AI"
+		},
+		"ai-light": {
+			"label": "AI light"
+		},
+		"ai-generated": {
+			"label": "AI generated"
+		},
+		"ai-generated-light": {
+			"label": "AI generated light"
+		},
+		"ai-modified": {
+			"label": "AI modified"
+		},
+		"ai-modified-light": {
+			"label": "AI modified light"
+		}
+	}
+}

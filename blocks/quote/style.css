@@ -1,0 +1,21 @@
+.wp-block-uwp-kerbit-quote {
+  display: grid;
+  gap: var(--wp--preset--spacing--40, 2rem);
+}
+.wp-block-uwp-kerbit-quote__body {
+  max-width: 44rem;
+}
+.wp-block-uwp-kerbit-quote--picture {
+  --uwp-section-space: var(--wp--preset--spacing--50, 4rem);
+  --uwp-credit-edge: max(var(--wp--style--root--padding-left, 1.5rem), 50% + var(--wp--style--root--padding-left, 1.5rem) - var(--wp--style--global--wide-size, 84rem) / 2);
+  position: relative;
+  isolation: isolate;
+  align-content: end;
+  min-height: clamp(30rem, 72svh, 44rem);
+  overflow: clip;
+}
+.wp-block-uwp-kerbit-quote__picture {
+  --uwp-veil:
+  	linear-gradient(90deg, color-mix(in srgb, var(--wp--preset--color--smoke, black) 90%, transparent), color-mix(in srgb, var(--wp--preset--color--smoke, black) 50%, transparent) 45%, transparent 75%),
+  	linear-gradient(0deg, var(--wp--preset--color--base, canvas), transparent 60%);
+}
