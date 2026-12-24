@@ -16,7 +16,7 @@
 - Everything is in this one folder: the look, the blocks, the dishes and the page "Venue details". There is no second plugin.
 - Every section is a block written in PHP. Its fields come from the free plugin [Easy Fields](https://www.unleash-wp.com/plugins/easy-fields), which must stay active, or the owner can no longer edit them.
 - Values such as colors and spacing come from `theme.json`, the rest of the look from shared parts and the SCSS of each block.
-- `README.md` explains everything in more detail.
+- `README.md` is the overview, `GUIDE.md` explains everything in more detail.
 
 ## Skills for blocks, fields and whole websites
 
