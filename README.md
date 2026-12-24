@@ -6,13 +6,13 @@ A dark block theme for developers and their AI assistants. Copy it once and buil
 
 ## Who may use it
 
-| What you build | Free | Enterprise License |
+| What you build | Free | Needs Enterprise License |
 | --- | :---: | :---: |
-| Your own private website | ✅ | |
-| The website or shop of your own company | ✅ | |
-| Websites for clients | | ✅ |
-| A theme, template or other product you offer | | ✅ |
-| SaaS, website builder or hosting offer | | ✅ |
+| Your own private website | ✅ | ❌ |
+| The website or shop of your own company | ✅ | ❌ |
+| Websites for clients | ❌ | ✅ |
+| A theme, template or other product you offer | ❌ | ✅ |
+| SaaS, website builder or hosting offer | ❌ | ✅ |
 
 For an Enterprise License write to **business@unleash-wp.com**.
 
