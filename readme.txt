@@ -3,7 +3,7 @@ Contributors: unleashwp
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Author: UnleashWP
 Author URI: https://www.unleash-wp.com
 License: UnleashWP Starter Theme License, PHP code GPL-2.0-or-later
@@ -27,6 +27,9 @@ The theme needs the free plugin Easy Fields to edit dishes, venue details and bl
 4. Add a page and choose one of the Kerbit pages from the patterns.
 
 == Changelog ==
+
+= 1.0.2 =
+* The README names the theme an AI agent friendly WordPress starter theme.
 
 = 1.0.1 =
 * The README is a short overview, GUIDE.md has the details. The license text is now LICENSE.md.
