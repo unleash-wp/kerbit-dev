@@ -51,6 +51,12 @@ foreach ( array_map( 'basename', glob( get_template_directory() . '/blocks/*', G
 	$check( $type && 'uwp_kerbit_render_block' === $type->render_callback || $with, "$name has a named render function" );
 }
 
+// A custom property that points to a preset is settled at the root, so a block on its own color has to set it again.
+$ground = uwp_kerbit_ground_style( 'var:preset|color|paper' );
+foreach ( array( 'text--quiet' => 'muted', 'line--color' => 'line' ) as $custom => $preset ) {
+	$check( 1 === preg_match( "/--wp--preset--color--$preset:([^;]+)/", $ground, $color ) && str_contains( "$ground;", ";--wp--custom--$custom:{$color[1]};" ), "$custom follows the color of the block" );
+}
+
 $check( str_contains( uwp_kerbit_element( 'h2', 'A table for tonight?', 'x' ), 'A table <span class="uwp-words__together">for tonight?</span></h2>' ), 'the last two short words of a heading stay together' );
 $check( ! str_contains( uwp_kerbit_element( 'h2', 'Small plates', 'x' ) . uwp_kerbit_element( 'p', 'A table for tonight?', 'x' ) . uwp_kerbit_element( 'h2', 'A table for the whole restaurant', 'x' ), 'together' ), 'two words, plain text and long words are left alone' );
 

@@ -63,5 +63,6 @@ function uwp_kerbit_ground_style( $value ) {
 		$style .= ';--wp--preset--color--' . $name . ':' . $color;
 	}
 
-	return $style;
+	// theme.json settles these two at the root, where they keep the colors of the page.
+	return $style . ';--wp--custom--text--quiet:' . $colors['muted'] . ';--wp--custom--line--color:' . $colors['line'];
 }
