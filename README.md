@@ -70,7 +70,7 @@ Open the folder of the theme in your assistant and tell it what you need. `AGENT
 
 | Step | What to do |
 | --- | --- |
-| 1. Add the skills | `/plugin install easy-fields --marketplace unleash-wp/easy-fields-skills` in Claude Code, or [another assistant](https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/install.md) |
+| 1. Add the skills | `/plugin install easy-fields --marketplace unleash-wp/easy-fields-skills` in Claude Code, or [another assistant](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start#install-and-update-the-skills) |
 | 2. Say what you want | "Turn this theme into the website of my company. Ask me for facts you do not have." |
 | 3. Check the result | Replace every sample photo, name and address before your website goes live |
 
