@@ -24,7 +24,7 @@
 
 - **Claude Code, opened in the folder of a cloned theme:** `.claude/settings.json` already names the marketplace `unleashwp`, and Claude Code knows it as soon as the owner trusts the folder. Install the plugin once with `claude plugin install easy-fields@unleashwp --scope project`, then run `/reload-plugins`.
 - **Claude Code, opened in the whole website or with the theme from the ZIP:** `/plugin install easy-fields --marketplace unleash-wp/easy-fields-skills`.
-- **Other assistants:** see `docs/install.md` in that repository.
+- **Other assistants:** see https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start#install-and-update-the-skills
 
 If you have the skills, follow them for fields and blocks, and use this file only for what is special here.
 
